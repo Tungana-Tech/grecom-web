@@ -60,8 +60,10 @@
       <div class="col-md-6 text-center text-md-start small text-muted">
         © {{ date('Y') }} {{ __('Nyuki Digital Platform') }}. {{__("All rights reserved.")}}
       </div>
-
-    
+      <div class="col-md-6 text-center text-md-end small mt-2 mt-md-0">
+        <a href="/privacy-policy" class="footer-link me-3">{{__("Privacy Policy")}}</a>
+        <a href="/terms" class="footer-link">{{__("Terms of Service")}}</a>
+      </div>
     </div>
 
   </div>

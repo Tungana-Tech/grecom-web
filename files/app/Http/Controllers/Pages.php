@@ -32,5 +32,17 @@ class Pages extends Controller
         return view('hives-map', compact('title', 'hives' ));
     }
 
+    public function privacy_policy(){
+        $title = "Privacy Policy - Nyuki Tech Digital Platform";
+
+        return view('privacy-policy', compact('title'));
+    }
+
+    public function terms(){
+        $title = "Terms of Service - Nyuki Tech Digital Platform";
+
+        return view('terms', compact('title'));
+    }
+
 
 }

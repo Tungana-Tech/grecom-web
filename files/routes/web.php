@@ -367,6 +367,8 @@ Route::get('/login', [App\Http\Controllers\Auth::class, 'login'] );
 Route::get('/', [App\Http\Controllers\Pages::class, 'index'] );
 Route::get('/coming-soon', [App\Http\Controllers\Pages::class, 'coming_soon'] );
 Route::get('/hives-map', [App\Http\Controllers\Pages::class, 'hives_map'] );
+Route::get('/privacy-policy', [App\Http\Controllers\Pages::class, 'privacy_policy'] );
+Route::get('/terms', [App\Http\Controllers\Pages::class, 'terms'] );
 Route::get('/profile', [App\Http\Controllers\Auth::class, 'profile'] );
 Route::post('/update-profile', [App\Http\Controllers\Auth::class, 'update_profile'] );
 Route::get('/logout', [App\Http\Controllers\Auth::class, 'logout'] );
