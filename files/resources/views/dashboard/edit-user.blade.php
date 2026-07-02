@@ -73,16 +73,23 @@
 
 						<div class="col-md-12 mb-2">
 							<label>{{__('Role')}}</label> <br />
-							<input type="radio" name="role" value="0" @if($user->role==0) checked @endif > Admin <br />
-							<input type="radio" name="role" value="2" @if($user->role==2) checked @endif> Account Officer <br />
-							<input type="radio" name="role" value="3" @if($user->role==3) checked @endif> Sensitization Agent <br />
-							<input type="radio" name="role" value="4" @if($user->role==4) checked @endif> Lab Technician <br />
-							<input type="radio" name="role" value="5" @if($user->role==5) checked @endif> Log Manager <br />
-							<input type="radio" name="role" value="6" @if($user->role==6) checked @endif> Cluster/Cooperative Rep <br />
+							<input type="radio" name="role" value="0" @if($user->role==0) checked @endif onchange="toggleCenterField(this)"> Admin <br />
+							<input type="radio" name="role" value="2" @if($user->role==2) checked @endif onchange="toggleCenterField(this)"> Account Officer <br />
+							<input type="radio" name="role" value="3" @if($user->role==3) checked @endif onchange="toggleCenterField(this)"> Sensitization Agent <br />
+							<input type="radio" name="role" value="4" @if($user->role==4) checked @endif onchange="toggleCenterField(this)"> Lab Technician <br />
+							<input type="radio" name="role" value="5" @if($user->role==5) checked @endif onchange="toggleCenterField(this)"> Log Manager <br />
+							<input type="radio" name="role" value="6" @if($user->role==6) checked @endif onchange="toggleCenterField(this)"> Cluster/Cooperative Rep <br />
 						</div>
 
-
-				
+						<div class="col-md-12 mb-2" id="center_field" style="display:{{$user->role==6 ? 'block' : 'none'}};">
+							<label>{{__('Collection Center')}}</label>
+							<select class="form-select" name="center_id">
+								<option value="">-- {{__('Select Center')}} --</option>
+								@foreach($centers as $c)
+								<option value="{{$c->id}}" @if(isset($user->center_id) && $user->center_id==$c->id) selected @endif>{{$c->name}}</option>
+								@endforeach
+							</select>
+						</div>
 
 						<div class="col-md-12 mt-2">
 							<button class="btn btn-1">{{__('Update')}}</button>
@@ -141,6 +148,12 @@
 @include('layouts/foot')
 </html>
 
+
+<script>
+function toggleCenterField(radio) {
+    document.getElementById('center_field').style.display = radio.value == '6' ? 'block' : 'none';
+}
+</script>
 
 <script>
 document.getElementById('form1').addEventListener('submit', function (e) {

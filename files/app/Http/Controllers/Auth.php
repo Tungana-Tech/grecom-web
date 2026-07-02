@@ -790,7 +790,8 @@ DB::table('users')
 'address'=>$request->address,
 'national_id'=>$request->national_id,
 'dob'=>$request->dob,
-'role'=>$request->role
+'role'=>$request->role,
+'center_id'=>($request->role == 6 ? $request->center_id : null),
 ]);
 
 
@@ -841,8 +842,9 @@ return json_encode($data);
         $title = "Edit User - Nyuki Tech Digital Platform";
 
         $user = DB::table('users')->where('id', $request->id)->first();
+        $centers = DB::table('centers')->orderBy('name', 'asc')->get();
 
-        return view('dashboard.edit-user', compact('title', 'user'));
+        return view('dashboard.edit-user', compact('title', 'user', 'centers'));
     }
 
 
@@ -919,6 +921,7 @@ $user_id =  DB::table('users')
 'national_id'=>$request->national_id,
 'dob'=>$request->dob,
 'role'=>$request->role,
+'center_id'=>($request->role == 6 ? $request->center_id : null),
 'user_hash'=>md5($request->email),
 'password'=>bcrypt($password)
 
@@ -969,7 +972,8 @@ return json_encode($data);
 
       public function new_user(Request $request){
         $title = "New User - Nyuki Tech Digital Platform";
-        return view('dashboard.new-user', compact('title'));
+        $centers = DB::table('centers')->orderBy('name', 'asc')->get();
+        return view('dashboard.new-user', compact('title', 'centers'));
     }
 
 
@@ -1179,13 +1183,18 @@ Session([
                 }
 
 
-                  //check role is 7, partner 
+                  //check role is 7, partner
                 if($user->role==7){
                     $details = DB::table('partner_details')->where('user_id', $user->id)->first();
                     Session([
                     'organization_name'=>$details->organization_name,
                     'country'=>$details->country
                     ]);
+                }
+
+                // store center assignment for role 6 (Cluster/Cooperative Rep)
+                if($user->role==6){
+                    Session(['center_id'=>$user->center_id]);
                 }
 
 

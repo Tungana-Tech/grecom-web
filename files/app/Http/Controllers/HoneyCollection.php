@@ -163,6 +163,15 @@ $collections = DB::table('honey_collection')
 ->select('honey_collection.*', 'farms.name as farm_name')
 ->orderBy('honey_collection.created', 'desc');
 
+// Cluster/Cooperative Reps (role 6) only see collections transported to their center
+if(session('role') == 6 && session('center_id')){
+    $collections->whereIn('honey_collection.id', function($query){
+        $query->select('collection_id')
+              ->from('transportations')
+              ->where('destination_center_id', session('center_id'))
+              ->whereNotNull('collection_id');
+    });
+}
 
 if ($request->filled('searchq')) {
     $collections->where('honey_collection.batch_id', 'like', '%' . $request->searchq . '%');

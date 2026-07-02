@@ -72,16 +72,23 @@
 
 						<div class="col-md-12 mb-2">
 							<label>{{__('Role')}}</label> <br />
-							<input type="radio" name="role" value="0" checked> Admin <br />
-							<input type="radio" name="role" value="2"> Account Officer <br />
-							<input type="radio" name="role" value="3"> Sensitization Agent <br />
-							<input type="radio" name="role" value="4"> Lab Technician <br />
-							<input type="radio" name="role" value="5"> Log Manager <br />
-							<input type="radio" name="role" value="6"> Cluster/Cooperative Rep <br />
+							<input type="radio" name="role" value="0" checked onchange="toggleCenterField(this)"> Admin <br />
+							<input type="radio" name="role" value="2" onchange="toggleCenterField(this)"> Account Officer <br />
+							<input type="radio" name="role" value="3" onchange="toggleCenterField(this)"> Sensitization Agent <br />
+							<input type="radio" name="role" value="4" onchange="toggleCenterField(this)"> Lab Technician <br />
+							<input type="radio" name="role" value="5" onchange="toggleCenterField(this)"> Log Manager <br />
+							<input type="radio" name="role" value="6" onchange="toggleCenterField(this)"> Cluster/Cooperative Rep <br />
 						</div>
 
-
-				
+						<div class="col-md-12 mb-2" id="center_field" style="display:none;">
+							<label>{{__('Collection Center')}}</label>
+							<select class="form-select" name="center_id">
+								<option value="">-- {{__('Select Center')}} --</option>
+								@foreach($centers as $c)
+								<option value="{{$c->id}}">{{$c->name}}</option>
+								@endforeach
+							</select>
+						</div>
 
 						<div class="col-md-12 mt-2">
 							<button class="btn btn-1">{{__('Submit')}}</button>
@@ -107,6 +114,12 @@
 @include('layouts/foot')
 </html>
 
+
+<script>
+function toggleCenterField(radio) {
+    document.getElementById('center_field').style.display = radio.value == '6' ? 'block' : 'none';
+}
+</script>
 
 <script>
 document.getElementById('form1').addEventListener('submit', function (e) {
