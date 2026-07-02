@@ -96,11 +96,16 @@ $order_summary = DB::table('orders')
         DB::raw("SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) as pending_orders"),
         DB::raw("SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) as cancelled_orders"),
         DB::raw("SUM(total) as total_value"),
-        DB::raw("AVG(total) as avg_order_value")
+        DB::raw("AVG(total) as avg_order_value"),
+        DB::raw("SUM(CASE WHEN country_id IS NULL THEN 1 ELSE 0 END) as domestic_orders"),
+        DB::raw("SUM(CASE WHEN country_id IS NOT NULL THEN 1 ELSE 0 END) as international_orders"),
+        DB::raw("SUM(CASE WHEN country_id IS NULL THEN total ELSE 0 END) as domestic_value"),
+        DB::raw("SUM(CASE WHEN country_id IS NOT NULL THEN total ELSE 0 END) as international_value")
     )
     ->first();
 
     $orders = DB::table('orders as o')
+    ->leftJoin('countries', 'countries.id', 'o.country_id')
     ->when(request('status'), fn($q) =>
         $q->where('o.status', request('status'))
     )
@@ -110,6 +115,12 @@ $order_summary = DB::table('orders')
     ->when(request('to_date'), fn($q) =>
         $q->whereDate('o.created', '<=', request('to_date'))
     )
+    ->when(request('order_type') === 'domestic', fn($q) =>
+        $q->whereNull('o.country_id')
+    )
+    ->when(request('order_type') === 'international', fn($q) =>
+        $q->whereNotNull('o.country_id')
+    )
     ->select(
         'o.id',
         'o.order_no',
@@ -118,8 +129,9 @@ $order_summary = DB::table('orders')
         'o.phone',
         'o.total',
         'o.status',
-        'o.status',
-        'o.created'
+        'o.created',
+        'o.country_id',
+        'countries.name as country_name'
     )
     ->orderByDesc('o.created')
     ->paginate(20);

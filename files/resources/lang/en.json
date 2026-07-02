@@ -553,7 +553,20 @@
 "For questions about these Terms of Service, please contact Grecom at:" : "For questions about these Terms of Service, please contact Grecom at:",
 
 "Collection Center" : "Collection Center",
-"Select Center" : "Select Center"
+"Select Center" : "Select Center",
+
+"Congo (DRC) — Domestic" : "Congo (DRC) — Domestic",
+"-- Choose province --" : "-- Choose province --",
+"City / Territory" : "City / Territory",
+"-- Select country first --" : "-- Select country first --",
+"Domestic" : "Domestic",
+"International" : "International",
+"All Types" : "All Types",
+"Order Type" : "Order Type",
+"Domestic Order" : "Domestic Order",
+"International Order" : "International Order",
+"Country" : "Country",
+"City / Territory" : "City / Territory"
 
 
 }

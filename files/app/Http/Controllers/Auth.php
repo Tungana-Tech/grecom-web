@@ -358,6 +358,19 @@ Mail::to($request->email)->send(new OTP($details));
 
 
 
+     public function get_country_cities(Request $request){
+        try{
+            $cities = DB::table('international_cities')
+                ->where('country_id', $request->country_id)
+                ->orderBy('name', 'asc')
+                ->get();
+            $data = ['status'=>'success', 'cities'=>$cities];
+        }catch(\Exception $e){
+            $data = ['status'=>'failed', 'message'=>$e->getMessage()];
+        }
+        return json_encode($data);
+    }
+
      public function get_province_cities(Request $request){
         try{
 

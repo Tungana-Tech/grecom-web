@@ -28,8 +28,15 @@
                             <strong>{{__("Customer")}}:</strong> {{ $order->name }} <br>
                             <strong>{{__("Phone")}}:</strong> {{ $order->phone }} <br>
                             <strong>{{__("Email")}}:</strong> {{ $order->email ?? 'N/A' }} <br>
-                             <strong>{{__("Province")}}:</strong> {{ $order->province_name ?? '-' }} <br>
-                             <strong>{{__("City")}}:</strong> {{ $order->city ?? '-' }} <br>
+                            @if($order->country_id)
+                                <span class="badge bg-primary mb-1">{{__("International Order")}}</span><br>
+                                <strong>{{__("Country")}}:</strong> {{ $order->country_name ?? '-' }} <br>
+                                <strong>{{__("City")}}:</strong> {{ $order->intl_city ?? '-' }} <br>
+                            @else
+                                <span class="badge bg-success mb-1">{{__("Domestic Order")}}</span><br>
+                                <strong>{{__("Province")}}:</strong> {{ $order->province_name ?? '-' }} <br>
+                                <strong>{{__("City / Territory")}}:</strong> {{ $order->city_name ?? '-' }} <br>
+                            @endif
                             <strong>{{__("Delivery Address")}}:</strong> {{ $order->address }}
                         </p>
                     </div>

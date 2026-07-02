@@ -53,6 +53,7 @@ Route::post('/change-account-status', [App\Http\Controllers\Auth::class, 'change
 
 
 Route::post('/get-province-cities', [App\Http\Controllers\Auth::class, 'get_province_cities'] );
+Route::post('/get-country-cities', [App\Http\Controllers\Auth::class, 'get_country_cities'] );
 
 Route::post('/delete-city', [App\Http\Controllers\Auth::class, 'delete_city'] );
 

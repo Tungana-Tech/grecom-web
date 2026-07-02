@@ -29,9 +29,15 @@
 
             <!-- Search -->
             <form method="GET" class="input-group input-group-sm">
-                
-                <input type="date" name="from_date" class="form-control">
-                <input type="date" name="to_date" class="form-control">
+
+                <input type="date" name="from_date" class="form-control" value="{{ request('from_date') }}">
+                <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
+
+                <select name="order_type" class="form-select form-select-sm">
+                    <option value="">{{__("All Types")}}</option>
+                    <option value="domestic" {{ request('order_type')==='domestic' ? 'selected' : '' }}>{{__("Domestic")}}</option>
+                    <option value="international" {{ request('order_type')==='international' ? 'selected' : '' }}>{{__("International")}}</option>
+                </select>
 
                 <input
                     type="search"
@@ -63,6 +69,7 @@
                             <th>{{__("Order No")}}</th>
                             <th>{{__("Customer")}}</th>
                             <th>{{__("Phone")}}</th>
+                            <th>{{__("Type")}}</th>
                             <th>{{__("Total")}}</th>
                             <th>{{__("Payment")}}</th>
                             <th>{{__("Status")}}</th>
@@ -83,6 +90,15 @@
                                 <td>{{ $order->name }}</td>
 
                                 <td>{{ $order->phone }}</td>
+
+                                <td>
+                                    @if($order->country_id)
+                                        <span class="badge bg-primary">{{__("International")}}</span>
+                                        <br><small class="text-muted">{{ $order->country_name }}</small>
+                                    @else
+                                        <span class="badge bg-success">{{__("Domestic")}}</span>
+                                    @endif
+                                </td>
 
                                 <td>
                                     <strong>{{ $global_currency }}</strong>

@@ -700,7 +700,20 @@
 "For questions about these Terms of Service, please contact Grecom at:" : "Pour toute question concernant ces Conditions d'utilisation, veuillez contacter Grecom à :",
 
 "Collection Center" : "Centre de collecte",
-"Select Center" : "Sélectionner un centre"
+"Select Center" : "Sélectionner un centre",
+
+"Congo (DRC) — Domestic" : "Congo (RDC) — National",
+"-- Choose province --" : "-- Choisir une province --",
+"City / Territory" : "Ville / Territoire",
+"-- Select country first --" : "-- Sélectionner d'abord un pays --",
+"Domestic" : "National",
+"International" : "International",
+"All Types" : "Tous les types",
+"Order Type" : "Type de commande",
+"Domestic Order" : "Commande nationale",
+"International Order" : "Commande internationale",
+"Country" : "Pays",
+"City / Territory" : "Ville / Territoire"
 
 
 }

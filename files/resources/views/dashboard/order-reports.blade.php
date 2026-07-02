@@ -20,34 +20,28 @@
 <form method="GET" action="{{ url()->current() }}" class="card p-3 mb-4">
     <div class="row align-items-end">
 
-        <div class="col-md-4 mb-3">
+        <div class="col-md-3 mb-3">
             <label class="form-label">{{ __("From Date") }}</label>
-            <input 
-                type="date" 
-                name="from_date" 
-                class="form-control"
-                value="{{ request('from_date') }}"
-            >
+            <input type="date" name="from_date" class="form-control" value="{{ request('from_date') }}">
         </div>
 
-        <div class="col-md-4 mb-3">
+        <div class="col-md-3 mb-3">
             <label class="form-label">{{ __("To Date") }}</label>
-            <input 
-                type="date" 
-                name="to_date" 
-                class="form-control"
-                value="{{ request('to_date') }}"
-            >
+            <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
         </div>
 
-        <div class="col-md-4 mb-3 d-flex gap-2">
-            <button type="submit" class="btn btn-1 w-50">
-               {{ __("Search") }}
-            </button>
+        <div class="col-md-3 mb-3">
+            <label class="form-label">{{ __("Order Type") }}</label>
+            <select name="order_type" class="form-select">
+                <option value="">{{ __("All Types") }}</option>
+                <option value="domestic" {{ request('order_type')==='domestic' ? 'selected' : '' }}>{{ __("Domestic") }}</option>
+                <option value="international" {{ request('order_type')==='international' ? 'selected' : '' }}>{{ __("International") }}</option>
+            </select>
+        </div>
 
-            <a href="{{ url()->current() }}" class="btn btn-light w-50">
-               {{ __("Reset") }}
-            </a>
+        <div class="col-md-3 mb-3 d-flex gap-2">
+            <button type="submit" class="btn btn-1 w-50">{{ __("Search") }}</button>
+            <a href="{{ url()->current() }}" class="btn btn-light w-50">{{ __("Reset") }}</a>
         </div>
 
     </div>
@@ -64,7 +58,7 @@
 
 
 <div class="row mb-4">
-    <div class="col-md-3 mb-4">
+    <div class="col-md-2 mb-3">
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6>{{__("Total Orders")}}</h6>
@@ -73,7 +67,27 @@
         </div>
     </div>
 
-    <div class="col-md-3 mb-4">
+    <div class="col-md-2 mb-3">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h6>{{__("Domestic")}}</h6>
+                <h3 class="text-success">{{ $order_summary->domestic_orders ?? 0 }}</h3>
+                <small class="text-muted">{{ $global_currency }} {{ number_format($order_summary->domestic_value ?? 0) }}</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <h6>{{__("International")}}</h6>
+                <h3 class="text-primary">{{ $order_summary->international_orders ?? 0 }}</h3>
+                <small class="text-muted">{{ $global_currency }} {{ number_format($order_summary->international_value ?? 0) }}</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2 mb-3">
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6>{{__("Completed")}}</h6>
@@ -82,7 +96,7 @@
         </div>
     </div>
 
-    <div class="col-md-3 mb-4">
+    <div class="col-md-2 mb-3">
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6>{{__("Pending")}}</h6>
@@ -91,11 +105,11 @@
         </div>
     </div>
 
-    <div class="col-md-3 mb-4">
+    <div class="col-md-2 mb-3">
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6>{{__("Total Value")}}</h6>
-                <h4>{{ $global_currency }} {{ number_format($order_summary->total_value) ?? 0 }}</h4>
+                <h4>{{ $global_currency }} {{ number_format($order_summary->total_value ?? 0) }}</h4>
             </div>
         </div>
     </div>
@@ -129,6 +143,7 @@
             <th>{{__("Name")}}</th>
             <th>{{__("Email")}}</th>
             <th>{{__("Phone")}}</th>
+            <th>{{__("Type")}}</th>
             <th>{{__("Amount")}}</th>
             <th>{{__("Status")}}</th>
             <th>{{__("Date")}}</th>
@@ -141,15 +156,20 @@
             <td> <strong> {{ $o->name }} </strong> </td>
             <td>{{ $o->email }}</td>
             <td>{{ $o->phone }}</td>
+            <td>
+                @if($o->country_id)
+                    <span class="badge bg-primary">{{__("International")}}</span>
+                    <br><small class="text-muted">{{ $o->country_name }}</small>
+                @else
+                    <span class="badge bg-success">{{__("Domestic")}}</span>
+                @endif
+            </td>
             <td> <strong> {{ $global_currency }}</strong> {{ number_format($o->total) }}</td>
             <td>
                 <span class="badge bg-{{ $o->status=='completed'?'success':'warning' }}">
                     {{ $o->status }}
                 </span>
             </td>
-
-        
-
             <td>{{ \Carbon\Carbon::parse($o->created)->format('d M Y') }}</td>
         </tr>
         @empty

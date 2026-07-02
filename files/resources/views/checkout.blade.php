@@ -46,26 +46,49 @@
                         </div>
 
 
-                           <div class="row">
+                           {{-- Country selector (DRC = domestic, other = international) --}}
+                           <div class="mb-3">
+                               <label>{{__('Country')}}</label>
+                               <select class="form-select" id="country_select" onchange="onCountryChange()">
+                                   <option value="" data-is-drc="true">{{__('Congo (DRC) — Domestic')}}</option>
+                                   @foreach($countries as $c)
+                                       @if($c->code !== 'CD')
+                                       <option value="{{$c->id}}" data-code="{{$c->code}}">{{$c->name}}</option>
+                                       @endif
+                                   @endforeach
+                               </select>
+                               {{-- hidden field submitted for international orders --}}
+                               <input type="hidden" name="country_id" id="country_id_input" value="">
+                           </div>
 
-                             <div class="col-md-6 mb-2">
-                            <label>{{__('Province')}}</label>
-                            <select class="form-select" name="province_id" id="province_id" required onchange="get_cities()">
-                                <option value="">--Choose province--</option>
-                                @foreach($provinces as $p)
-                                <option value="{{$p->id}}">{{$p->name}}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                           {{-- Domestic fields (DRC): Province + City/Territory --}}
+                           <div id="domestic_fields">
+                               <div class="row">
+                                   <div class="col-md-6 mb-2">
+                                       <label>{{__('Province')}}</label>
+                                       <select class="form-select" name="province_id" id="province_id" onchange="get_cities()">
+                                           <option value="">{{__('-- Choose province --')}}</option>
+                                           @foreach($provinces as $p)
+                                           <option value="{{$p->id}}">{{$p->name}}</option>
+                                           @endforeach
+                                       </select>
+                                   </div>
+                                   <div class="col-md-6 mb-2">
+                                       <label>{{__('City / Territory')}}</label>
+                                       <select class="form-select" name="city" id="cities_div">
+                                       </select>
+                                   </div>
+                               </div>
+                           </div>
 
-
-
-                            <div class="col-md-6 mb-2">
-                            <label>{{__('City')}}</label>
-                            <select class="form-select" name="city" id="cities_div">
-                            </select>
-                        </div>
-                               
+                           {{-- International fields: City --}}
+                           <div id="international_fields" style="display:none;">
+                               <div class="mb-2">
+                                   <label>{{__('City')}}</label>
+                                   <select class="form-select" name="intl_city" id="intl_cities_div">
+                                       <option value="">{{__('-- Select country first --')}}</option>
+                                   </select>
+                               </div>
                            </div>
 
 
@@ -259,6 +282,49 @@ function hideLoader() {
 
 
 <script>
+function onCountryChange() {
+    const select = document.getElementById('country_select');
+    const option = select.options[select.selectedIndex];
+    const isDrc = !option.value || option.dataset.isDrc === 'true';
+
+    document.getElementById('country_id_input').value = isDrc ? '' : option.value;
+    document.getElementById('domestic_fields').style.display  = isDrc ? 'block' : 'none';
+    document.getElementById('international_fields').style.display = isDrc ? 'none' : 'block';
+
+    if (!isDrc) {
+        get_international_cities(option.value);
+    }
+}
+
+function get_international_cities(countryId) {
+    const url = '/get-country-cities';
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url, true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+        const token = document.querySelector('meta[name="csrf-token"]')?.content;
+        if (token) xhr.setRequestHeader('X-CSRF-TOKEN', token);
+        xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    let response = JSON.parse(xhr.responseText);
+                    if (response.status === 'success') {
+                        const sel = document.getElementById('intl_cities_div');
+                        sel.textContent = '';
+                        sel.appendChild(new Option('-- Select city --', ''));
+                        response.cities.forEach(c => sel.appendChild(new Option(c.name, c.name)));
+                    }
+                } catch { reject('Invalid JSON'); }
+            } else { reject(xhr.statusText); }
+        };
+        xhr.onerror = () => reject('Network error');
+        xhr.send(JSON.stringify({ country_id: countryId }));
+    });
+}
+</script>
+
+<script>
 function get_cities(){
 
 let province_id = document.getElementById('province_id').value
@@ -289,15 +355,9 @@ let response  = JSON.parse(xhr.responseText)
 
 if(response.status=='success'){
 
-let cities_div = '';
-let cities = response.cities;
-
-cities.forEach((data) => {
-            cities_div += `<option value="${data.id}">${data.name}</option>`;
-        });
-
-
-document.getElementById('cities_div').innerHTML = cities_div;
+const sel = document.getElementById('cities_div');
+sel.textContent = '';
+response.cities.forEach(data => sel.appendChild(new Option(data.name, data.id)));
 
 }else{
 Swal.fire({

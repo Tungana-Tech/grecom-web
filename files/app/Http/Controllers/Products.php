@@ -24,9 +24,10 @@ class Products extends Controller
 
         $order = DB::table('orders')
         ->leftJoin('provinces', 'provinces.id', 'orders.province_id')
-        ->leftJoin('cities','cities.id', 'orders.city')
+        ->leftJoin('cities', 'cities.id', 'orders.city')
+        ->leftJoin('countries', 'countries.id', 'orders.country_id')
         ->where('orders.id', $request->id)
-        ->select('orders.*', 'provinces.name as province_name', 'cities.name as city')
+        ->select('orders.*', 'provinces.name as province_name', 'cities.name as city_name', 'countries.name as country_name')
         ->first();
 
         $items = DB::table('order_items')->where('order_id', $request->id)->get();
@@ -90,25 +91,29 @@ class Products extends Controller
      public function orders(Request $request){
         $title = "Orders - Nyuki Tech Digital Platform";
 
-        $orders = DB::table('orders')->orderBy('created', 'desc');
-
+        $orders = DB::table('orders')
+            ->leftJoin('countries', 'countries.id', 'orders.country_id')
+            ->select('orders.*', 'countries.name as country_name')
+            ->orderBy('orders.created', 'desc');
 
         if ($request->filled('searchq')) {
-    $orders->where('name', 'like', '%' . $request->searchq . '%');
-}
+            $orders->where('orders.name', 'like', '%' . $request->searchq . '%');
+        }
+        if ($request->filled('from_date')) {
+            $orders->whereDate('orders.created', '>=', $request->from_date);
+        }
+        if ($request->filled('to_date')) {
+            $orders->whereDate('orders.created', '<=', $request->to_date);
+        }
+        if ($request->filled('order_type')) {
+            if ($request->order_type === 'domestic') {
+                $orders->whereNull('orders.country_id');
+            } elseif ($request->order_type === 'international') {
+                $orders->whereNotNull('orders.country_id');
+            }
+        }
 
-// From date only
-if ($request->filled('from_date')) {
-    $orders->whereDate('created', '>=', $request->from_date);
-}
-
-// To date only
-if ($request->filled('to_date')) {
-    $orders->whereDate('created', '<=', $request->to_date);
-}
-
-$orders = $orders->paginate(20);
-
+        $orders = $orders->paginate(20);
 
         return view('dashboard.orders', compact('title', 'orders'));
     }
@@ -138,6 +143,8 @@ public function checkout_now(Request $request)
         // Create order
         $order_no = 'ORD-' . strtoupper(Str::random(8));
 
+        $isInternational = !empty($request->country_id);
+
         $orderId = DB::table('orders')->insertGetId([
             'order_no'       => $order_no,
             'name'           => $request->name,
@@ -147,8 +154,10 @@ public function checkout_now(Request $request)
             'payment_method' => $request->payment_method,
             'total'          => $total,
             'status'         => 'pending',
-            'province_id'=>$request->province_id,
-            'city'=>$request->city
+            'province_id'    => $isInternational ? null : $request->province_id,
+            'city'           => $isInternational ? null : $request->city,
+            'country_id'     => $isInternational ? $request->country_id : null,
+            'intl_city'      => $isInternational ? $request->intl_city : null,
         ]);
 
         // Insert order items
@@ -200,7 +209,8 @@ public function checkout_now(Request $request)
      public function checkout(Request $request){
         $title = "Checkout - Nyuki Tech Digital Platform";
         $provinces = DB::table('provinces')->orderBy('name', 'asc')->get();
-        return view('checkout', compact('title', 'provinces'));
+        $countries = DB::table('countries')->orderBy('name', 'asc')->get();
+        return view('checkout', compact('title', 'provinces', 'countries'));
     }
 
 
