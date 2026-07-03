@@ -32,7 +32,7 @@ exit;
         <div class="card shadow-sm bg-soft-success text-success">
             <div class="card-body text-center">
             	<h6 class="color-3"> <i class="bi bi-people-fill"></i> </h6>
-                <small class="text-muted">{{__("Farmers")}}</small>
+                <small class="text-muted">{{__("Beekeepers")}}</small>
                 <h4 class="fw-bold">{{number_format($totals['total_farmers'])}}</h4>
             </div>
         </div>
@@ -42,7 +42,7 @@ exit;
         <div class="card shadow-sm bg-soft-danger text-danger">
             <div class="card-body text-center">
             	<h6> <i class="bi bi-geo-alt-fill"></i> </h6>
-                <small class="text-muted">{{__("Farms")}}</small>
+                <small class="text-muted">{{__("Apiaries")}}</small>
                 <h4 class="fw-bold">{{number_format($totals['total_farms'])}}</h4>
             </div>
         </div>
@@ -289,13 +289,13 @@ exit;
 
             <div class="card-body">
 
-                <h6 class="text-muted"> Distribution Of Farmers By Province </h6>
+                <h6 class="text-muted"> {{__("Distribution Of Beekeepers By Province")}} </h6>
 
                 <div class="table-responsive">
 
                 <table class="table table-striped">
                     <thead>
-                        <tr> <th>{{__("Province")}}</th> <th class="text-end">{{__("Farmers")}}</th> </tr>
+                        <tr> <th>{{__("Province")}}</th> <th class="text-end">{{__("Beekeepers")}}</th> </tr>
                     </thead>
 
                     <tbody>

@@ -717,7 +717,30 @@
 "Partners" : "Partenaires",
 "Honey Sold (Domestic)" : "Miel vendu (National)",
 "Honey Exported" : "Miel exporté",
-"units" : "unités"
+"units" : "unités",
+"Register as Beekeeper" : "S'inscrire en tant qu'Apiculteur",
+"Beekeeper Registration" : "Inscription Apiculteur",
+"Register Beekeeper" : "Inscrire l'Apiculteur",
+"Beekeeper Information" : "Informations sur l'Apiculteur",
+"Apiary" : "Rucher",
+"Apiary Name" : "Nom du Rucher",
+"Size (hectares)" : "Superficie (hectares)",
+"Hive Inventory" : "Inventaire des Ruches",
+"Traditional Hives" : "Ruches Traditionnelles",
+"Modern Hives" : "Ruches Modernes",
+"Connected Hives" : "Ruches Connectées",
+"Total Hives" : "Total des Ruches",
+"auto-calculated" : "calculé automatiquement",
+"Account & Security" : "Compte & Sécurité",
+"e.g. mobile money number" : "ex. numéro mobile money",
+"synced" : "synchronisé",
+"optional" : "facultatif",
+"Select" : "Sélectionner",
+"Choose province first" : "Choisir la province d'abord",
+"Beekeeper registered successfully. The account is pending admin approval." : "Apiculteur inscrit avec succès. Le compte est en attente d'approbation de l'administrateur.",
+"Beekeepers" : "Apiculteurs",
+"Apiaries" : "Ruchers",
+"Distribution Of Beekeepers By Province" : "Répartition des Apiculteurs par Province"
 
 
 }

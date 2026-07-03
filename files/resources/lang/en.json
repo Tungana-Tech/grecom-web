@@ -570,7 +570,30 @@
 "Partners" : "Partners",
 "Honey Sold (Domestic)" : "Honey Sold (Domestic)",
 "Honey Exported" : "Honey Exported",
-"units" : "units"
+"units" : "units",
+"Register as Beekeeper" : "Register as Beekeeper",
+"Beekeeper Registration" : "Beekeeper Registration",
+"Register Beekeeper" : "Register Beekeeper",
+"Beekeeper Information" : "Beekeeper Information",
+"Apiary" : "Apiary",
+"Apiary Name" : "Apiary Name",
+"Size (hectares)" : "Size (hectares)",
+"Hive Inventory" : "Hive Inventory",
+"Traditional Hives" : "Traditional Hives",
+"Modern Hives" : "Modern Hives",
+"Connected Hives" : "Connected Hives",
+"Total Hives" : "Total Hives",
+"auto-calculated" : "auto-calculated",
+"Account & Security" : "Account & Security",
+"e.g. mobile money number" : "e.g. mobile money number",
+"synced" : "synced",
+"optional" : "optional",
+"Select" : "Select",
+"Choose province first" : "Choose province first",
+"Beekeeper registered successfully. The account is pending admin approval." : "Beekeeper registered successfully. The account is pending admin approval.",
+"Beekeepers" : "Beekeepers",
+"Apiaries" : "Apiaries",
+"Distribution Of Beekeepers By Province" : "Distribution Of Beekeepers By Province"
 
 
 }

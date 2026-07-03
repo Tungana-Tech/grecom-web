@@ -675,69 +675,81 @@ Session::flush();
 
 
       public function save_registration_info(Request $request){
-        
+
         try{
 
-            $result = DB::table('users')
-->where('email', $request->email)->first();
+            // Phone is the primary identifier — always check uniqueness
+            $check_phone = DB::table('users')->where('phone', $request->phone)->first();
+            if($check_phone){
+                return json_encode(['status'=>'failed', 'message'=>__('Phone number already exists!')]);
+            }
 
- $check_phone = DB::table('users')
-->where('phone', $request->phone)->first();
+            // Email uniqueness only when provided
+            if(!empty($request->email)){
+                $check_email = DB::table('users')->where('email', $request->email)->first();
+                if($check_email){
+                    return json_encode(['status'=>'failed', 'message'=>__('Email already exists!')]);
+                }
+            }
 
-if($result){
-$data = [
-'status'=>'failed',
-'message'=>__('Email already exists!')
-];
-}else if($check_phone){
-$data = [
-'status'=>'failed',
-'message'=>__('Phone number already exists!')
-];
-}else{
+            DB::beginTransaction();
 
-    $otp = rand(1000,9999);
+            $user_id = DB::table('users')->insertGetId([
+                'name'        => $request->name,
+                'gender'      => $request->gender,
+                'phone'       => $request->phone,
+                'email'       => !empty($request->email) ? $request->email : null,
+                'city'        => $request->city,
+                'address'     => $request->address,
+                'national_id' => $request->national_id,
+                'dob'         => $request->dob,
+                'role'        => 1,
+                'active'      => 0,
+                'user_hash'   => md5($request->phone . now()),
+                'password'    => bcrypt($request->password),
+            ]);
 
-    Session([
-'name'=>$request->name,
-'gender'=>$request->gender,
-'phone'=>$request->phone,
-'email'=>$request->email,
-'city'=>$request->city,
-'address'=>$request->address,
-'national_id'=>$request->national_id,
-'dob'=>$request->dob,
-'password'=>$request->password,
-'category'=>$request->category,
-'payment_method'=>$request->payment_method,
-'payment_reference'=>$request->payment_reference,
-'cluster_id'=>$request->cluster_id,
-'cooperative_id'=>$request->cooperative_id,
-'province_id'=>$request->province_id,
-'otp'=>$otp
-]);
+            DB::table('farmer_details')->insert([
+                'user_id'           => $user_id,
+                'category'          => $request->category,
+                'farmer_number'     => $this->generate_farmer_number(),
+                'payment_method'    => $request->payment_method,
+                'payment_reference' => $request->payment_reference,
+                'cluster_id'        => !empty($request->cluster_id) ? $request->cluster_id : null,
+                'cooperative_id'    => !empty($request->cooperative_id) ? $request->cooperative_id : null,
+                'province_id'       => !empty($request->province_id) ? $request->province_id : null,
+            ]);
 
+            // Create apiary and link it to this beekeeper
+            if(!empty($request->apiary_name)){
+                $farm_id = DB::table('farms')->insertGetId([
+                    'name'              => $request->apiary_name,
+                    'size'              => $request->apiary_size,
+                    'city'              => $request->apiary_city,
+                    'address'           => $request->apiary_address,
+                    'latitude'          => $request->apiary_lat,
+                    'longitude'         => $request->apiary_lng,
+                    'province_id'       => !empty($request->apiary_province_id) ? $request->apiary_province_id : (!empty($request->province_id) ? $request->province_id : null),
+                    'traditional_hives' => (int)($request->traditional_hives ?? 0),
+                    'modern_hives'      => (int)($request->modern_hives ?? 0),
+                    'connected_hives'   => (int)($request->connected_hives ?? 0),
+                ]);
 
-    //send otp
-    $details = ['name'=>$request->name, 'otp'=>$otp];
-Mail::to($request->email)->send(new OTP($details));
+                DB::table('farm_assignments')->insert([
+                    'farm_id'       => $farm_id,
+                    'farmer_id'     => $user_id,
+                    'active'        => 1,
+                    'date_assigned' => now()->toDateString(),
+                ]);
+            }
 
+            DB::commit();
 
-    $data = [
-    'status'=>'success',
-    'message'=>'success'
-    ];
-
-}
-
+            $data = ['status'=>'success', 'message'=>'success'];
 
         }catch(\Exception $e){
-
-            $data = [
-            'status'=>'failed',
-            'message'=>$e->getMessage()
-            ];
-
+            DB::rollBack();
+            $data = ['status'=>'failed', 'message'=>$e->getMessage()];
         }
 
         return json_encode($data);
@@ -753,6 +765,7 @@ Mail::to($request->email)->send(new OTP($details));
 $cooperatives = DB::table('cooperatives')->orderBy('name', 'asc')->get();
 $provinces = DB::table('provinces')->orderBy('name', 'asc')->get();
 
+// Partner OTP messages (beekeeper registration no longer uses OTP)
 $message_title1 = __("Verify Email Address");
 $message_title2 = __("Registration Complete!");
 $text1 = __("An OTP has been sent to your email address. Enter it here to complete registration.");
@@ -1276,7 +1289,9 @@ Session([
     $title = "Dashboard - Nyuki Tech Digital Platform";
     $total_farmers = DB::table('users')->where('role', 1)->count();
     $total_farms = DB::table('farms')->count();
-    $total_hives = DB::table('hives')->count();
+    // Individual hives (registered one-by-one) + bulk counts from apiary registration
+    $total_hives = DB::table('hives')->count()
+        + (int) DB::table('farms')->sum(DB::raw('traditional_hives + modern_hives + connected_hives'));
     $total_honey = DB::table('honey_collection')->sum('qty');
     $approved_tests = DB::table('honey_tests')->where('status', 'Pass')->count();
     $pending_payments = DB::table('payments')->where('status', 'pending')->count();
