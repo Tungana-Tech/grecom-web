@@ -1167,7 +1167,12 @@ Session([
     public function login_now(Request $request){
         try{
 
-        $user = DB::table('users')->where('email', $request->email)->first();
+        // Support login by email or phone number
+        $identifier = $request->email;
+        $user = DB::table('users')
+            ->where('email', $identifier)
+            ->orWhere('phone', $identifier)
+            ->first();
         if($user){
             
             if(password_verify($request->password, $user->password)==true){

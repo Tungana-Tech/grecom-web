@@ -401,7 +401,18 @@ Route::get('/get-device-status/{device_id}', [App\Http\Controllers\Devices::clas
 
 
 
-//language switcher 
+// Client Management (role 8)
+Route::get('/clients', [App\Http\Controllers\Clients::class, 'view_clients']);
+Route::get('/add-client', [App\Http\Controllers\Clients::class, 'new_client']);
+Route::post('/save-client', [App\Http\Controllers\Clients::class, 'save_client']);
+Route::post('/delete-client', [App\Http\Controllers\Clients::class, 'delete_client']);
+Route::post('/toggle-client-status', [App\Http\Controllers\Clients::class, 'toggle_client_status']);
+Route::get('/download-client-template', [App\Http\Controllers\Clients::class, 'download_client_template']);
+Route::post('/bulk-upload-clients', [App\Http\Controllers\Clients::class, 'bulk_upload_clients']);
+
+
+
+//language switcher
 Route::get('lang/{locale}', function ($locale) {
     if (! in_array($locale, array_keys(config('app.available_locales')))) {
         abort(400);

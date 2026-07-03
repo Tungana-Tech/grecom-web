@@ -410,6 +410,26 @@
 
 
 @if(session('role')==0)
+<div class="option1 nav-option {{ (request()->is('clients') || request()->is('add-client')) ? 'active' : '' }} ">
+<div class="dropdown">
+
+<label class="option1 dropdown-toggle"  id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+<i class="bi bi-person-badge nav-icon"></i> <span> {{__('Clients')}} </span>
+</label>
+
+<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+	<li><a href="/add-client" class="dropdown-item"> {{__('Add Client')}}  </a></li>
+	<li><a href="/clients" class="dropdown-item"> {{__('View Clients')}}  </a></li>
+</ul>
+
+</div>
+
+</div>
+@endif
+
+
+
+@if(session('role')==0)
 <div class="option1 nav-option {{ (request()->is('new-user') || request()->is('view-users')) ? 'active' : '' }} ">
 <div class="dropdown">
 

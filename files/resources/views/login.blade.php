@@ -26,7 +26,7 @@
 						<h5 class="mb-3"> {{__("Account Login")}}</h5>
 
 						<div class="alert alert-success-subtle color-3 fw-bold">
-							{{__("Use your email and password to login")}}
+							{{__("Use your email or phone and password to login")}}
 						</div>
 
 					</div>
@@ -35,8 +35,8 @@
 						@csrf
 
 					<div class="mb-2">
-						<label>{{__("Email address")}}</label>
-						<input type="email" name="email" required class="form-control">
+						<label>{{__("Email or Phone")}}</label>
+						<input type="text" name="email" required class="form-control" placeholder="email@example.com or +243...">
 					</div>
 
 
@@ -129,18 +129,25 @@ document.getElementById('form1').addEventListener('submit', function (e) {
       		window.location.href='/view-honey-collections'
       	}else if(response.role==7){
       		window.location.href='/my-projects'
+      	}else if(response.role==8){
+      		window.location.href='/shop'
       	}else{
       	Swal.fire({
   title: "Error",
   text: 'Access right not set for this account',
   icon: "error",
   confirmButtonText : 'Close'
-});		
+});
       	}
 
       	}else{
 
-      	window.location.href='/profile'	
+      	// Clients go to shop even without a profile photo
+      	if(response.role==8){
+      		window.location.href='/shop';
+      	}else{
+      		window.location.href='/profile';
+      	}
 
       	}
 
