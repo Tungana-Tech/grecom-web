@@ -16,7 +16,7 @@
 		<div class="card mb-4">
 			<div class="card-body">
 
-				<h5 class="text-muted"> {{__('Register Device')}} </h5>
+				<h5 class="text-muted"> {{__('Register Sensor')}} </h5>
 
 				<form id="form1">
 					@csrf
@@ -28,7 +28,7 @@
 						</div>
 
 							<div class="col-md-6 mb-2">
-							<label>{{__('Device ID')}}</label>
+							<label>{{__('Sensor ID')}}</label>
 							<input type="text" name="device_id" class="form-control" required>
 						</div>
 

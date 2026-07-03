@@ -397,6 +397,7 @@ Route::get('/register-device', [App\Http\Controllers\Devices::class, 'register_d
 Route::post('/save-device', [App\Http\Controllers\Devices::class, 'save_device'] );
 Route::get('/view-devices', [App\Http\Controllers\Devices::class, 'view_devices'] );
 Route::get('/get-device-status/{device_id}', [App\Http\Controllers\Devices::class, 'get_device_status'] );
+Route::post('/sensor-alerts', [App\Http\Controllers\Devices::class, 'get_sensor_alerts'] );
 
 
 

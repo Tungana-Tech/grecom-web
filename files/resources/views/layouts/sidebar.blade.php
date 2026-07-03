@@ -107,12 +107,12 @@
 <div class="dropdown">
 
 <label class="option1 dropdown-toggle"  id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-<i class="bi bi-phone-vibrate nav-icon"></i> <span> {{__('Devices')}} </span>
+<i class="bi bi-broadcast nav-icon"></i> <span> {{__('Sensors')}} </span>
 </label>
 
 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-	<li><a href="/register-device" class="dropdown-item"> {{__('Register Device')}}  </a></li>
-<li><a href="/view-devices" class="dropdown-item"> {{__('View Devices')}} </a></li>
+	<li><a href="/register-device" class="dropdown-item"> {{__('Register Sensor')}}  </a></li>
+<li><a href="/view-devices" class="dropdown-item"> {{__('View Sensors')}} </a></li>
 </ul>
 
 </div>

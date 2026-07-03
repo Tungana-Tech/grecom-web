@@ -633,7 +633,30 @@
 "Name, phone or email" : "Name, phone or email",
 "Registered" : "Registered",
 "Use your email or phone and password to login" : "Use your email or phone and password to login",
-"Email or Phone" : "Email or Phone"
+"Email or Phone" : "Email or Phone",
+"Sensors" : "Sensors",
+"Register Sensor" : "Register Sensor",
+"View Sensors" : "View Sensors",
+"Sensor #" : "Sensor #",
+"Sensor ID" : "Sensor ID",
+"Sensor Details" : "Sensor Details",
+"Last Transmission" : "Last Transmission",
+"Sensor Alert" : "Sensor Alert",
+"sensor(s) have not transmitted data in over" : "sensor(s) have not transmitted data in over",
+"hours." : "hours.",
+"since last transmission" : "since last transmission",
+"no data received" : "no data received",
+"No data" : "No data",
+"ago" : "ago",
+"min ago" : "min ago",
+"Checking sensor transmission status..." : "Checking sensor transmission status...",
+"Disconnect Sensor?" : "Disconnect Sensor?",
+"Are you sure you want to disconnect this sensor from the hive?" : "Are you sure you want to disconnect this sensor from the hive?",
+"Are you sure you want to delete this sensor? This action cannot be undone." : "Are you sure you want to delete this sensor? This action cannot be undone.",
+"Search by Sensor ID" : "Search by Sensor ID",
+"Disconnect" : "Disconnect",
+"Connected to" : "Connected to",
+"Not connected" : "Not connected"
 
 
 }

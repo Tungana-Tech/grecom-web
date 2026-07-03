@@ -780,7 +780,30 @@
 "Name, phone or email" : "Nom, téléphone ou email",
 "Registered" : "Inscrit",
 "Use your email or phone and password to login" : "Utilisez votre email ou téléphone et mot de passe pour vous connecter",
-"Email or Phone" : "Email ou Téléphone"
+"Email or Phone" : "Email ou Téléphone",
+"Sensors" : "Capteurs",
+"Register Sensor" : "Enregistrer un Capteur",
+"View Sensors" : "Voir les Capteurs",
+"Sensor #" : "Capteur #",
+"Sensor ID" : "ID Capteur",
+"Sensor Details" : "Détails du Capteur",
+"Last Transmission" : "Dernière Transmission",
+"Sensor Alert" : "Alerte Capteur",
+"sensor(s) have not transmitted data in over" : "capteur(s) n'ont pas transmis de données depuis plus de",
+"hours." : "heures.",
+"since last transmission" : "depuis la dernière transmission",
+"no data received" : "aucune donnée reçue",
+"No data" : "Aucune donnée",
+"ago" : "il y a",
+"min ago" : "min",
+"Checking sensor transmission status..." : "Vérification du statut de transmission des capteurs...",
+"Disconnect Sensor?" : "Déconnecter le Capteur ?",
+"Are you sure you want to disconnect this sensor from the hive?" : "Êtes-vous sûr de vouloir déconnecter ce capteur de la ruche ?",
+"Are you sure you want to delete this sensor? This action cannot be undone." : "Êtes-vous sûr de vouloir supprimer ce capteur ? Cette action est irréversible.",
+"Search by Sensor ID" : "Rechercher par ID Capteur",
+"Disconnect" : "Déconnecter",
+"Connected to" : "Connecté à",
+"Not connected" : "Non connecté"
 
 
 }
