@@ -1292,6 +1292,21 @@ Session([
     ->where('status', 'pending')
     ->sum('amount');
 
+    // partners (role 7)
+    $total_partners = DB::table('users')->where('role', 7)->count();
+
+    // honey sold domestically (orders with no country_id = DRC orders)
+    $honey_sold_domestic = DB::table('order_items as oi')
+        ->join('orders as o', 'o.id', '=', 'oi.order_id')
+        ->whereNull('o.country_id')
+        ->sum('oi.qty');
+
+    // honey exported (orders with a non-DRC country_id)
+    $honey_exported = DB::table('order_items as oi')
+        ->join('orders as o', 'o.id', '=', 'oi.order_id')
+        ->whereNotNull('o.country_id')
+        ->sum('oi.qty');
+
     $totals = [
     'total_farmers'=>$total_farmers,
     'total_farms'=>$total_farms,
@@ -1300,7 +1315,10 @@ Session([
     'approved_tests'=>$approved_tests,
     'pending_payments'=>$pending_payments,
     'total_payments_this_month'=>$total_payments_this_month,
-    'pending_payouts'=>$pending_payouts
+    'pending_payouts'=>$pending_payouts,
+    'total_partners'=>$total_partners,
+    'honey_sold_domestic'=>$honey_sold_domestic,
+    'honey_exported'=>$honey_exported,
     ];
 
 

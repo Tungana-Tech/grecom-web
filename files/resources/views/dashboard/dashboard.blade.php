@@ -90,7 +90,39 @@ exit;
 
 </div>
 
+<div class="row mb-2">
 
+    <div class="col-md-4 mb-4 col-6">
+        <div class="card shadow-sm bg-soft-info text-info">
+            <div class="card-body text-center">
+                <h6><i class="bi bi-briefcase-fill"></i></h6>
+                <small class="text-muted">{{__("Partners")}}</small>
+                <h4 class="fw-bold">{{number_format($totals['total_partners'])}}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4 col-6">
+        <div class="card shadow-sm bg-soft-success text-success">
+            <div class="card-body text-center">
+                <h6><i class="bi bi-house-fill"></i></h6>
+                <small class="text-muted">{{__("Honey Sold (Domestic)")}}</small>
+                <h4 class="fw-bold">{{number_format($totals['honey_sold_domestic'])}} <small class="fs-6">{{__("units")}}</small></h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4 col-6">
+        <div class="card shadow-sm bg-soft-primary text-primary">
+            <div class="card-body text-center">
+                <h6><i class="bi bi-airplane-fill"></i></h6>
+                <small class="text-muted">{{__("Honey Exported")}}</small>
+                <h4 class="fw-bold">{{number_format($totals['honey_exported'])}} <small class="fs-6">{{__("units")}}</small></h4>
+            </div>
+        </div>
+    </div>
+
+</div>
 
 <div class="row">
 	<div class="col-md-6">

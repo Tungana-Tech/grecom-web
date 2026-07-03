@@ -713,7 +713,11 @@
 "Domestic Order" : "Commande nationale",
 "International Order" : "Commande internationale",
 "Country" : "Pays",
-"City / Territory" : "Ville / Territoire"
+"City / Territory" : "Ville / Territoire",
+"Partners" : "Partenaires",
+"Honey Sold (Domestic)" : "Miel vendu (National)",
+"Honey Exported" : "Miel exporté",
+"units" : "unités"
 
 
 }

@@ -566,7 +566,11 @@
 "Domestic Order" : "Domestic Order",
 "International Order" : "International Order",
 "Country" : "Country",
-"City / Territory" : "City / Territory"
+"City / Territory" : "City / Territory",
+"Partners" : "Partners",
+"Honey Sold (Domestic)" : "Honey Sold (Domestic)",
+"Honey Exported" : "Honey Exported",
+"units" : "units"
 
 
 }
