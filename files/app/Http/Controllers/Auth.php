@@ -13,6 +13,7 @@ use App\Mail\ForgotPassword;
 use App\Mail\NewUser;
 use App\Mail\OTP;
 use App\Mail\ChangeAccountStatus;
+use App\Services\Sms;
 use Carbon\Carbon;
 
 use Illuminate\Support\Str;
@@ -224,9 +225,14 @@ $data = [
 ]);
 
 
-    //send otp
-    $details = ['name'=>$request->name, 'otp'=>$otp];
-Mail::to($request->email)->send(new OTP($details));
+    $details = ['name' => $request->name, 'otp' => $otp];
+    notify_contact(
+        $request->email,
+        $request->phone ?? null,
+        new OTP($details),
+        "Your Nyuki Platform OTP verification code is: {$otp}",
+        $request->name
+    );
 
 
     $data = [
@@ -336,9 +342,15 @@ Mail::to($request->email)->send(new OTP($details));
         $message = __("Your account has been deactivated.Contact Nyuki Tech for more informaiton");
        }
 
-       $details = ['name'=>$name, 'message'=>$message, 'subject'=>$subject];
+        $details = ['name' => $name, 'message' => $message, 'subject' => $subject];
 
-        Mail::to($user->email)->send(new ChangeAccountStatus($details));
+        notify_contact(
+            $user->email ?? null,
+            $user->phone ?? null,
+            new ChangeAccountStatus($details),
+            "Hi {$name}, {$message}",
+            $name
+        );
 
         $data = [
         'status'=>'success',
@@ -969,9 +981,14 @@ $req=$request->photo->move('assets/profile-photos/', $photo);
 
 
 
-//send welcome email 
-$details = ['name'=>$request->name, 'email'=>$request->email, 'password'=>$password];
-Mail::to($request->email)->send(new NewUser($details));
+$details = ['name' => $request->name, 'email' => $request->email, 'password' => $password];
+notify_contact(
+    $request->email ?? null,
+    $request->phone ?? null,
+    new NewUser($details),
+    "Welcome {$request->name}. Your Nyuki Platform account is ready.\nEmail: {$request->email}\nPassword: {$password}",
+    $request->name
+);
 
 
 
@@ -1539,10 +1556,16 @@ public function get_device_data(){
 
         $user = DB::table('users')->where('email', $request->email)->first();
         if($user){
-            $link = env('APP_URL').'/reset-password/'.$user->user_hash;
-            $details = ['name'=>$user->name, 'link'=>$link];
+            $link = env('APP_URL') . '/reset-password/' . $user->user_hash;
+            $details = ['name' => $user->name, 'link' => $link];
 
-            Mail::to($request->email)->send(new ForgotPassword($details));
+            notify_contact(
+                $user->email ?? null,
+                $user->phone ?? null,
+                new ForgotPassword($details),
+                "Hi {$user->name}, reset your Nyuki Platform password here: {$link}",
+                $user->name
+            );
 
             $data = [
                 'status'=>'success',

@@ -69,22 +69,19 @@ class Insights extends Controller
                 'sender_id'=>session('user_id')
             ]);
 
-            $phone = $farmer->phone;
-$message = $request->description;
+            $channel = get_notification_channel();
 
-$sms = new Sms();
-$sms_resonse = $sms->send_sms($phone, $message);
+            if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
+                $sms = new Sms();
+                $sms->send_sms($farmer->phone, $request->description);
+            }
 
-
-
-            $details = [
-                'name' => $farmer->name,
-                'photo' => $photo,
-                'request' => $request
-            ];
-
-            // Optional: validate email before sending
-            if (filter_var($farmer->email, FILTER_VALIDATE_EMAIL)) {
+            if (in_array($channel, ['email', 'both']) && filter_var($farmer->email, FILTER_VALIDATE_EMAIL)) {
+                $details = [
+                    'name' => $farmer->name,
+                    'photo' => $photo,
+                    'request' => $request
+                ];
                 Mail::to($farmer->email)->send(new NewInsight($details));
             }
         }
@@ -145,15 +142,17 @@ DB::table('insights')
 
 $farmer = DB::table('users')->where('id', $request->farmer_id)->first();
 
-$phone = $farmer->phone;
-$message = $request->description;
+        $channel = get_notification_channel();
 
-$sms = new Sms();
-$sms_resonse = $sms->send_sms($phone, $message);
+        if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
+            $sms = new Sms();
+            $sms->send_sms($farmer->phone, $request->description);
+        }
 
-$details = ['name'=>$farmer->name, 'photo'=>$photo, 'request'=>$request ];
-
-Mail::to($farmer->email)->send(new NewInsight($details));
+        if (in_array($channel, ['email', 'both']) && filter_var($farmer->email, FILTER_VALIDATE_EMAIL)) {
+            $details = ['name' => $farmer->name, 'photo' => $photo, 'request' => $request];
+            Mail::to($farmer->email)->send(new NewInsight($details));
+        }
 
 $data = [
 'status'=>'success',

@@ -176,11 +176,17 @@ public function checkout_now(Request $request)
         DB::commit();
 
 
-        //send email 
+        $details = ['order_no' => $order_no, 'order' => $request];
 
-        $details = ['order_no'=>$order_no, 'order'=>$request];
+        notify_contact(
+            $request->email ?? null,
+            $request->phone ?? null,
+            new CustomerOrder($details),
+            "Hi {$request->name}, your order #{$order_no} has been placed successfully. We'll be in touch shortly. Thank you!",
+            $request->name
+        );
 
-        Mail::to($request->email)->send(new CustomerOrder($details));
+        // Internal logistics alert — always email regardless of channel setting
         Mail::to('logistics@grecomrdc.com')->send(new AdminOrder($details));
 
         // Clear cart
