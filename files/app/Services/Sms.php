@@ -18,7 +18,7 @@ class Sms
             $payload = [
                 "to" => $phone,
                 "message" => $message,
-                "sender_name" => "Nyuki Tech",
+                "sender_name" => env('SMS_SENDER', 'Nyuki Tech'),
                 "token" => env('SMS_TOKEN')
             ];
 
