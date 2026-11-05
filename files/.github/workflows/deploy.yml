@@ -1,0 +1,27 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Trigger cPanel Git Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notify cPanel to pull latest changes
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "Authorization: cpanel ${{ secrets.CPANEL_USERNAME }}:${{ secrets.CPANEL_API_TOKEN }}" \
+            "https://${{ secrets.CPANEL_HOST }}:2083/execute/VersionControl/update?repository=${{ secrets.CPANEL_REPO_PATH }}")
+
+          echo "cPanel API response code: $RESPONSE"
+
+          if [ "$RESPONSE" != "200" ]; then
+            echo "Deploy trigger failed (HTTP $RESPONSE)"
+            exit 1
+          fi
+
+          echo "Deploy triggered successfully."

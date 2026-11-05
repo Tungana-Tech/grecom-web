@@ -107,28 +107,31 @@ return view('dashboard.my-payments', compact('title', 'payments'));
         $currency = DB::table('payment_settings')->value('currency');
 
 
-           //send sms to farmer
-$phone = $farmer->phone;
-$message = "Hi ". $farmer->name .
-"You have received ".$currency." ".$payment->amount." from Nyuki Tech Digital Platform.Collection batch ID : ".$collection_batch_id.".Payment method : ".$request->payment_method."Payment reference : ".$payment->reference.".Date paid : ".$request->paid_at;
+        $message = "Hi {$farmer->name},\n\n" .
+            "You have received {$currency} {$payment->amount} from Nyuki Tech Digital Platform.\n" .
+            "Collection Batch ID: {$collection_batch_id}\n" .
+            "Payment Method: {$request->payment_method}\n" .
+            "Payment Reference: {$payment->reference}\n" .
+            "Date Paid: {$request->paid_at}";
 
+        DB::table('notifications')->insert([
+            'user_id' => $farmer_id,
+            'message' => $message,
+            'created' => now(),
+            'title' => __('Payments')
+        ]);
 
-//record tod db 
-DB::table('notifications')
-->insert([
-'user_id'=>$farmer_id,
-'message'=>$message,
-'created'=>now(),
-'title'=>__('Payments')
-]);
+        $channel = get_notification_channel();
 
-$sms = new Sms();
-$sms_resonse = $sms->send_sms($phone, $message);
+        if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
+            $sms = new Sms();
+            $sms->send_sms($farmer->phone, $message);
+        }
 
-      //send email to farmer
-$details = ['name'=>$farmer->name, 'request'=>$request, 'payment'=>$payment, 'collection_batch_id'=>$collection_batch_id, 'global_currency'=>$currency ];
-
-Mail::to($farmer->email)->send(new FarmerPayment($details));
+        if (in_array($channel, ['email', 'both'])) {
+            $details = ['name' => $farmer->name, 'request' => $request, 'payment' => $payment, 'collection_batch_id' => $collection_batch_id, 'global_currency' => $currency];
+            Mail::to($farmer->email)->send(new FarmerPayment($details));
+        }
 
     $data = [
         'status'=>'success',
@@ -218,11 +221,12 @@ return view('dashboard.payments', compact('title', 'payments'));
 
     try{
 
-         DB::table('payment_settings')
-    	->update([
-    	'currency'=>$request->currency,
-    	'farmer_price_per_kg'=>$request->farmer_price_per_kg
-    	]);
+        DB::table('payment_settings')
+            ->update([
+                'currency' => $request->currency,
+                'farmer_price_per_kg' => $request->farmer_price_per_kg,
+                'notification_channel' => $request->notification_channel ?? 'both',
+            ]);
 
     $data = [
         'status'=>'success',

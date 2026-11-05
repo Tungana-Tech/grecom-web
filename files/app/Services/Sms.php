@@ -2,10 +2,10 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Log;
+
 class Sms
 {
-
-
     public function send_sms($phone, $message)
     {
         try {
@@ -16,7 +16,7 @@ class Sms
                 "to" => $phone,
                 "message" => $message,
                 "sender_name" => "Nyuki Tech",
-                "token" => "7827-2798-9051-4823"
+                "token" => env('SMS_TOKEN')
             ];
 
             curl_setopt_array($curl, [
@@ -38,13 +38,27 @@ class Sms
 
             curl_close($curl);
 
+            $decoded = json_decode($response, true);
+
+            if (!empty($decoded['error']) || !empty($decoded['errors'])) {
+                $error = $decoded['error'] ?? json_encode($decoded['errors']);
+                Log::warning("SMS send failed to {$phone}: {$error}");
+                return [
+                    'status' => 'failed',
+                    'message' => $error,
+                    'response' => $decoded
+                ];
+            }
+
             $data = [
                 'status' => 'success',
                 'message' => 'Message sent successfully',
-                'response' => json_decode($response, true)
+                'response' => $decoded
             ];
 
         } catch (\Exception $e) {
+
+            Log::error("SMS exception to {$phone}: " . $e->getMessage());
 
             $data = [
                 'status' => 'failed',

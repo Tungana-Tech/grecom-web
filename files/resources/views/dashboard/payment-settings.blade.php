@@ -35,10 +35,39 @@
 						</div>
 
 		
+            <div class="col-md-12 mb-2 mt-3">
+              <hr>
+              <h6 class="text-muted">{{__('Notification Settings')}}</h6>
+            </div>
+
+            <div class="col-md-12 mb-2">
+              <label>{{__('Notification Channel')}}</label>
+              <select class="form-select" name="notification_channel">
+                <option value="both" @if(($payment_settings->notification_channel ?? 'both') == 'both') selected @endif>
+                  {{__('SMS & Email')}}
+                </option>
+                <option value="sms" @if(($payment_settings->notification_channel ?? '') == 'sms') selected @endif>
+                  {{__('SMS Only')}}
+                </option>
+                <option value="email" @if(($payment_settings->notification_channel ?? '') == 'email') selected @endif>
+                  {{__('Email Only')}}
+                </option>
+              </select>
+              <small class="text-muted">
+                @if(($payment_settings->notification_channel ?? 'both') == 'sms')
+                  {{__('Farmers receive notifications by SMS only.')}}
+                @elseif(($payment_settings->notification_channel ?? 'both') == 'email')
+                  {{__('Farmers receive notifications by email only.')}}
+                @else
+                  {{__('Farmers receive notifications by both SMS and email.')}}
+                @endif
+              </small>
+            </div>
+
 						<div class="col-md-12 mt-2">
 							<button class="btn btn-1">{{__('Update')}}</button>
 						</div>
-						
+
 					</div>
 				</form>
 				

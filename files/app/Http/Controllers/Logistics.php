@@ -361,18 +361,21 @@ return view('dashboard.collection-honey-tests', compact('title', 'tests', 'chang
 
 
 
-      //send sms to farmer
-$phone = $farmer->phone;
-$message = "Hi ". $farmer->name .
-"Your " .$request->test_stage. " honey test result for ".$request->date_tested." is ".$request->status."Test center : ".$destination_name;
+        $message = "Hi {$farmer->name},\n\n" .
+            "Your {$request->test_stage} honey test result for {$request->date_tested} is: {$request->status}\n" .
+            "Test Center: {$destination_name}";
 
-$sms = new Sms();
-$sms_resonse = $sms->send_sms($phone, $message);
+        $channel = get_notification_channel();
 
-      //send email to farmer
-$details = ['name'=>$farmer->name, 'request'=>$request, 'reference_number'=>$reference_number, 'test_center'=>$destination_name ];
+        if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
+            $sms = new Sms();
+            $sms->send_sms($farmer->phone, $message);
+        }
 
-Mail::to($farmer->email)->send(new FarmerHoneyTestResult($details));
+        if (in_array($channel, ['email', 'both'])) {
+            $details = ['name' => $farmer->name, 'request' => $request, 'reference_number' => $reference_number, 'test_center' => $destination_name];
+            Mail::to($farmer->email)->send(new FarmerHoneyTestResult($details));
+        }
     
 
     $data = [
@@ -670,30 +673,31 @@ return view('dashboard.view-honey-collection-logistics', compact('title', 'colle
       }
 
 
-      //send sms to farmer
-$phone = $farmer->phone;
-$message = "Hi ". $farmer->name .
-"Your honey has been transported from ". $source_name." to " . $destination_name .
-"Reference# ".$reference_number.
-"Dispatch date : ". $request->dispatch_date.
-"Quantity sent : ". $request->qty_sent."Kgs".
-"Status : ".$request->status;
+        $message = "Hi {$farmer->name},\n\n" .
+            "Your honey has been transported from {$source_name} to {$destination_name}.\n" .
+            "Reference#: {$reference_number}\n" .
+            "Dispatch Date: {$request->dispatch_date}\n" .
+            "Quantity Sent: {$request->qty_sent} Kgs\n" .
+            "Status: {$request->status}";
 
-//record tod db 
-DB::table('notifications')
-->insert([
-'user_id'=>$farmer_id,
-'message'=>$message,
-'created'=>now(),
-'title'=>__('Honey Transported')
-]);
+        DB::table('notifications')->insert([
+            'user_id' => $farmer_id,
+            'message' => $message,
+            'created' => now(),
+            'title' => __('Honey Transported')
+        ]);
 
-$sms = new Sms();
-$sms_resonse = $sms->send_sms($phone, $message);
+        $channel = get_notification_channel();
 
-      //send email to farmer
-$details = ['name'=>$farmer->name, 'request'=>$request, 'reference_number'=>$reference_number, 'source_name'=>$source_name, 'destination_name'=>$destination_name ];
-Mail::to($farmer->email)->send(new FarmerHoneyTransportation($details));
+        if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
+            $sms = new Sms();
+            $sms->send_sms($farmer->phone, $message);
+        }
+
+        if (in_array($channel, ['email', 'both'])) {
+            $details = ['name' => $farmer->name, 'request' => $request, 'reference_number' => $reference_number, 'source_name' => $source_name, 'destination_name' => $destination_name];
+            Mail::to($farmer->email)->send(new FarmerHoneyTransportation($details));
+        }
 
 
 

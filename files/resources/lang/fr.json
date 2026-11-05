@@ -803,7 +803,16 @@
 "Search by Sensor ID" : "Rechercher par ID Capteur",
 "Disconnect" : "Déconnecter",
 "Connected to" : "Connecté à",
-"Not connected" : "Non connecté"
+"Not connected" : "Non connecté",
+
+"Notification Settings" : "Paramètres de notification",
+"Notification Channel" : "Canal de notification",
+"SMS Only" : "SMS uniquement",
+"Email Only" : "E-mail uniquement",
+"SMS & Email" : "SMS et e-mail",
+"Farmers receive notifications by SMS only." : "Les agriculteurs reçoivent les notifications par SMS uniquement.",
+"Farmers receive notifications by email only." : "Les agriculteurs reçoivent les notifications par e-mail uniquement.",
+"Farmers receive notifications by both SMS and email." : "Les agriculteurs reçoivent les notifications par SMS et par e-mail."
 
 
 }

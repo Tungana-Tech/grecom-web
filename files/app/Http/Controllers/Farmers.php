@@ -916,13 +916,17 @@ __("Password: ").
 "{$password}";
 
 
-$sms = new Sms();
-$sms->send_sms($phone, $message);
+        $channel = get_notification_channel();
 
+        if (in_array($channel, ['sms', 'both']) && !empty($phone)) {
+            $sms = new Sms();
+            $sms->send_sms($phone, $message);
+        }
 
-//send welcome email 
-$details = ['name'=>$request->name, 'email'=>$request->email, 'password'=>$password, 'farmer_number'=>$farmer_number ];
-Mail::to($request->email)->send(new RegisterFarmer($details));
+        if (in_array($channel, ['email', 'both'])) {
+            $details = ['name' => $request->name, 'email' => $request->email, 'password' => $password, 'farmer_number' => $farmer_number];
+            Mail::to($request->email)->send(new RegisterFarmer($details));
+        }
 
 
 

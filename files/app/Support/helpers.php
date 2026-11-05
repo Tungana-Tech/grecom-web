@@ -6,10 +6,12 @@ if (!function_exists('check_sms_balance')) {
     {
         try {
 
+            $token = env('SMS_TOKEN');
+
             $curl = curl_init();
 
             curl_setopt_array($curl, [
-                CURLOPT_URL => 'https://api.mcollecte.com/messages/balance/7827-2798-9051-4823',
+                CURLOPT_URL => "https://api.mcollecte.com/messages/balance/{$token}",
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_HTTPHEADER => [
                     'Content-Type: application/json'
@@ -33,6 +35,15 @@ if (!function_exists('check_sms_balance')) {
         }
 
         return $data;
+    }
+
+}
+
+if (!function_exists('get_notification_channel')) {
+
+    function get_notification_channel()
+    {
+        return \DB::table('payment_settings')->value('notification_channel') ?? 'both';
     }
 
 }

@@ -92,35 +92,27 @@ if($farmer_id){
 ]);
 
 
-//send email to farmer
-$details = ['name'=>$farmer->name, 'request'=>$request, 'batch_id'=>$batchId, 'farm'=>$farm ];
-Mail::to($farmer->email)->send(new FarmerHoneyCollection($details));
+        $message = "Hi {$farmer->name},\n\n" .
+            "Honey has been collected from your {$farm->name} farm.\n\n" .
+            "Details:\n" .
+            "Date: {$request->date_collected}\n" .
+            "Quantity: {$request->qty} Kgs\n" .
+            "Method: {$request->extraction_method}\n" .
+            "Equipment: {$request->equipments_used}\n\n" .
+            "Comment: {$request->comment}\n\n" .
+            "– Nyuki Digital Platform";
 
+        $channel = get_notification_channel();
 
-//send sms to farmer
-$phone = $farmer->phone;
+        if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
+            $sms = new Sms();
+            $sms->send_sms($farmer->phone, $message);
+        }
 
-$message = "
-Hi {$farmer->name},
-
-Honey has been collected from your 
-{$farm->name} farm
-
-Details:
-Date: {$request->date_collected}
-Quantity: {$request->qty} Kgs
-Method: {$request->extraction_method}
-Equipment: {$request->equipments_used}
-
-Comment:
-{$request->comment}
-
-– Nyuki Digital Platform
-
-";
-
-$sms = new Sms();
-$sms_resonse = $sms->send_sms($phone, $message);
+        if (in_array($channel, ['email', 'both'])) {
+            $details = ['name' => $farmer->name, 'request' => $request, 'batch_id' => $batchId, 'farm' => $farm];
+            Mail::to($farmer->email)->send(new FarmerHoneyCollection($details));
+        }
 
 
 $data = [

@@ -1,0 +1,14 @@
+---
+deployment:
+  tasks:
+    # Sync app files to public_html, skipping vendor, .env, and storage
+    - export APPROOT=/home/$USER/public_html
+    - /bin/rsync -a --exclude='.git' --exclude='vendor' --exclude='node_modules' --exclude='.env' --exclude='storage' . $APPROOT/
+
+    # Run composer install in place
+    - /usr/local/bin/php /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction --working-dir=$APPROOT
+
+    # Run Laravel post-deploy commands
+    - /usr/local/bin/php $APPROOT/artisan migrate --force
+    - /usr/local/bin/php $APPROOT/artisan optimize
+    - /usr/local/bin/php $APPROOT/artisan queue:restart

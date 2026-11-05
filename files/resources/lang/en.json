@@ -656,7 +656,16 @@
 "Search by Sensor ID" : "Search by Sensor ID",
 "Disconnect" : "Disconnect",
 "Connected to" : "Connected to",
-"Not connected" : "Not connected"
+"Not connected" : "Not connected",
+
+"Notification Settings" : "Notification Settings",
+"Notification Channel" : "Notification Channel",
+"SMS Only" : "SMS Only",
+"Email Only" : "Email Only",
+"SMS & Email" : "SMS & Email",
+"Farmers receive notifications by SMS only." : "Farmers receive notifications by SMS only.",
+"Farmers receive notifications by email only." : "Farmers receive notifications by email only.",
+"Farmers receive notifications by both SMS and email." : "Farmers receive notifications by both SMS and email."
 
 
 }
