@@ -166,13 +166,20 @@
                     
                 </div>
 
+                <div class="mb-2">
+                    <input type="text" id="farmer_search" class="form-control form-control-sm"
+                        placeholder="{{__('Search farmers...')}}"
+                        oninput="filterFarmers(this.value)">
+                </div>
+
                 <div class="show-on-mobile">
 
-                     <div class="d-flex flex-nowrap overflow-auto py-2" style="max-width:100%;">
-    
+                     <div class="d-flex flex-nowrap overflow-auto py-2" style="max-width:100%;" id="mobile_farmer_list">
+
     @foreach($farmers as $f)
-    <a href="/insights?farmer_id={{$f->id}}" 
-       class="text-decoration-none text-dark me-3 flex-shrink-0">
+    <a href="/insights?farmer_id={{$f->id}}"
+       class="text-decoration-none text-dark me-3 flex-shrink-0 farmer-item"
+       data-name="{{ strtolower($f->name) }}">
        
         <div class="text-center">
             @if($f->photo && file_exists('assets/profile-photos/'.$f->photo)==true )
@@ -213,10 +220,10 @@
 
                    
 
-                    <div style="max-height: 70vh; overflow-y: scroll; " class="show-on-desktop">
-                    
+                    <div style="max-height: 70vh; overflow-y: scroll; " class="show-on-desktop" id="desktop_farmer_list">
+
                    @foreach($farmers as $f)
-                   <a href="/insights?farmer_id={{$f->id}}" style="text-decoration: none;" class="text-dark">
+                   <a href="/insights?farmer_id={{$f->id}}" style="text-decoration: none;" class="text-dark farmer-item" data-name="{{ strtolower($f->name) }}">
     <div class="d-flex align-items-center mb-3 chat-user">
          @if($f->photo && file_exists('assets/profile-photos/'.$f->photo)==true )
         <img 
@@ -245,12 +252,13 @@
 </a>
 @endforeach
 
+<p id="no_farmer_result" class="text-muted text-center py-3" style="display:none;">{{__("No farmers found")}}</p>
 
                     </div>
 
 
 
-                    
+
                 </div>
                 
             </div>
@@ -586,6 +594,25 @@ function hideLoader() {
     change_view()
 
 
+</script>
+
+
+<script>
+function filterFarmers(query) {
+    const q = query.toLowerCase().trim();
+    const items = document.querySelectorAll('.farmer-item');
+    let visibleCount = 0;
+
+    items.forEach(function(item) {
+        const name = item.getAttribute('data-name') || '';
+        const match = name.includes(q);
+        item.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+    });
+
+    const noResult = document.getElementById('no_farmer_result');
+    if (noResult) noResult.style.display = visibleCount === 0 ? 'block' : 'none';
+}
 </script>
 
 

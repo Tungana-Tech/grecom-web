@@ -10,6 +10,9 @@ class Sms
     {
         try {
 
+            // Normalise to digits only — strip leading +, spaces, dashes
+            $phone = preg_replace('/[^0-9]/', '', $phone);
+
             $curl = curl_init();
 
             $payload = [

@@ -69,6 +69,14 @@ class Insights extends Controller
                 'sender_id'=>session('user_id')
             ]);
 
+            DB::table('notifications')->insert([
+                'user_id' => $farmer->id,
+                'title'   => $request->title,
+                'message' => $request->description,
+                'created' => now(),
+                'seen'    => 0,
+            ]);
+
             $channel = get_notification_channel();
 
             if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
@@ -142,11 +150,24 @@ DB::table('insights')
 
 $farmer = DB::table('users')->where('id', $request->farmer_id)->first();
 
+        DB::table('notifications')->insert([
+            'user_id' => $farmer->id,
+            'title'   => $request->title,
+            'message' => $request->description,
+            'created' => now(),
+            'seen'    => 0,
+        ]);
+
         $channel = get_notification_channel();
 
         if (in_array($channel, ['sms', 'both']) && !empty($farmer->phone)) {
             $sms = new Sms();
-            $sms->send_sms($farmer->phone, $request->description);
+            $sms_response = $sms->send_sms($farmer->phone, $request->description);
+            \Illuminate\Support\Facades\Log::info('Insight SMS', [
+                'phone'    => $farmer->phone,
+                'status'   => $sms_response['status'],
+                'response' => $sms_response['response'],
+            ]);
         }
 
         if (in_array($channel, ['email', 'both']) && filter_var($farmer->email, FILTER_VALIDATE_EMAIL)) {
