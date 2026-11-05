@@ -38,7 +38,7 @@
             @foreach($farms as $f)
             <tr>
                 <td>{{ $f->name }}</td>
-                <td>{{ number_format($f->size) }} hectares</td>
+                <td>{{ number_format((float) str_replace(',', '.', $f->size ?? 0), 2) }} hectares</td>
                 <td>{{ $f->city }}</td>
                 <td>{{ $f->address }}</td>
 

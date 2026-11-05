@@ -117,7 +117,7 @@
             <tr>
                 <td> <a class="fw-bold color-3" href="/view-farm/{{$f->id}}">{{$f->id}}</a> </td>
                 <td><strong>{{ $f->name }}</strong></td>
-                <td>{{ number_format($f->size) }} hectares</td>
+                <td>{{ number_format((float) str_replace(',', '.', $f->size ?? 0), 2) }} hectares</td>
                 <td>{{ $f->city ?? '-' }}</td>
                   <td>{{ $f->province_name ?? '-' }}</td>
                 <td>{{ $f->address }}</td>
