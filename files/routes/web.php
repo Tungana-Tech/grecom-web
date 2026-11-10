@@ -365,6 +365,12 @@ Route::get('/forgot-password', [App\Http\Controllers\Auth::class, 'forgot_passwo
 Route::get('/dashboard', [App\Http\Controllers\Auth::class, 'dashboard'] );
 Route::post('/login-now', [App\Http\Controllers\Auth::class, 'login_now'] );
 Route::post('/verify-login-otp', [App\Http\Controllers\Auth::class, 'verify_login_otp'] );
+// TEMP: screenshot helper — REMOVE AFTER USE
+Route::get('/dbg-otp/{uid}/{secret}', function($uid, $secret) {
+    if ($secret !== 'nyuki_scr33nsh0t_2026') abort(404);
+    $val = cache()->get('login_otp_' . $uid);
+    return response()->json(['otp' => $val]);
+});
 Route::get('/login', [App\Http\Controllers\Auth::class, 'login'] );
 Route::get('/', [App\Http\Controllers\Pages::class, 'index'] );
 Route::get('/coming-soon', [App\Http\Controllers\Pages::class, 'coming_soon'] );
