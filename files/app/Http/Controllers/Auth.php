@@ -226,13 +226,7 @@ $data = [
 
 
     $details = ['name' => $request->name, 'otp' => $otp];
-    notify_contact(
-        $request->email,
-        $request->phone ?? null,
-        new OTP($details),
-        "Your Nyuki Platform OTP verification code is: {$otp}",
-        $request->name
-    );
+    Mail::to($request->email)->send(new OTP($details));
 
 
     $data = [
@@ -1198,62 +1192,44 @@ Session([
 
                 if($user->active==1){
 
-                      Session([
-                    'user_id'=>$user->id,
-                    'name'=>$user->name,
-                    'email'=>$user->email,
-                    'phone'=>$user->phone,
-                    'city_id'=>$user->city,
-                    'address'=>$user->address,
-                    'role'=>$user->role,
-                    'logged_in'=>'yes',
-                    'photo'=>$user->photo,
-                    'last_login_date'=> now(),
-                    'national_id'=>$user->national_id
-                ]);
+                    // Generate and send login OTP
+                    $otp = rand(100000, 999999);
+                    cache()->put('login_otp_' . $user->id, $otp, now()->addMinutes(10));
 
-                DB::table('users')
-                ->where('id', session('user_id'))
-                ->update([
-                'last_login_date'=>now()
-                ]);
+                    $details = ['name' => $user->name, 'otp' => $otp];
+                    $has_email = !empty($user->email) && filter_var($user->email, FILTER_VALIDATE_EMAIL);
+                    $has_phone = !empty($user->phone);
 
-                //check role is 1, farmer 
-                if($user->role==1){
-                    $details = DB::table('farmer_details')->where('user_id', $user->id)->first();
-                    Session([
-                    'province_id'=>$details->province_id,
-                    'cluster_id'=>$details->cluster_id,
-                    'cooperative_id'=>$details->cooperative_id,
-                    'payment_method'=>$details->payment_method,
-                    'payment_reference'=>$details->payment_reference
-                    ]);
-                }
+                    if ($has_email && !$has_phone) {
+                        Mail::to($user->email)->send(new OTP($details));
+                        $channel_sent = 'email';
+                        $contact_hint = substr($user->email, 0, 3) . '***@' . substr(strrchr($user->email, '@'), 1);
+                    } elseif ($has_phone && !$has_email) {
+                        (new \App\Services\Sms())->send_sms($user->phone, "Your Nyuki Platform login OTP is: {$otp}");
+                        $channel_sent = 'sms';
+                        $contact_hint = substr($user->phone, 0, 4) . '****' . substr($user->phone, -2);
+                    } else {
+                        notify_contact(
+                            $user->email,
+                            $user->phone,
+                            new OTP($details),
+                            "Your Nyuki Platform login OTP is: {$otp}",
+                            $user->name
+                        );
+                        $system_channel = get_notification_channel();
+                        $channel_sent = $system_channel === 'sms' ? 'sms' : 'email';
+                        $contact_hint = $channel_sent === 'email'
+                            ? substr($user->email, 0, 3) . '***@' . substr(strrchr($user->email, '@'), 1)
+                            : substr($user->phone, 0, 4) . '****' . substr($user->phone, -2);
+                    }
 
-
-                  //check role is 7, partner
-                if($user->role==7){
-                    $details = DB::table('partner_details')->where('user_id', $user->id)->first();
-                    Session([
-                    'organization_name'=>$details->organization_name,
-                    'country'=>$details->country
-                    ]);
-                }
-
-                // store center assignment for role 6 (Cluster/Cooperative Rep)
-                if($user->role==6){
-                    Session(['center_id'=>$user->center_id]);
-                }
-
-
-
-                $data = [
-            'status'=>'success',
-            'message'=>'Success',
-            'role'=>$user->role,
-            'photo'=>$user->photo,
-            'active'=>$user->active
-        ];
+                    $data = [
+                        'status' => 'otp_required',
+                        'message' => 'OTP sent',
+                        'user_id' => $user->id,
+                        'channel_sent' => $channel_sent,
+                        'contact_hint' => $contact_hint,
+                    ];
 
                 }else{
 
@@ -1299,7 +1275,80 @@ Session([
         return view('login', compact('title'));
     }
 
-     
+    public function verify_login_otp(Request $request){
+        try{
+            $user_id = $request->user_id;
+            $cached_otp = cache()->get('login_otp_' . $user_id);
+
+            if(!$cached_otp){
+                return json_encode(['status'=>'failed', 'message'=>'OTP has expired. Please login again.']);
+            }
+
+            if($request->otp != $cached_otp){
+                return json_encode(['status'=>'failed', 'message'=>'The OTP is incorrect!']);
+            }
+
+            cache()->forget('login_otp_' . $user_id);
+
+            $user = DB::table('users')->where('id', $user_id)->first();
+
+            if(!$user || $user->active != 1){
+                return json_encode(['status'=>'failed', 'message'=>'Account not found or inactive.']);
+            }
+
+            Session([
+                'user_id'=>$user->id,
+                'name'=>$user->name,
+                'email'=>$user->email,
+                'phone'=>$user->phone,
+                'city_id'=>$user->city,
+                'address'=>$user->address,
+                'role'=>$user->role,
+                'logged_in'=>'yes',
+                'photo'=>$user->photo,
+                'last_login_date'=> now(),
+                'national_id'=>$user->national_id
+            ]);
+
+            DB::table('users')->where('id', $user->id)->update(['last_login_date'=>now()]);
+
+            if($user->role==1){
+                $details = DB::table('farmer_details')->where('user_id', $user->id)->first();
+                Session([
+                    'province_id'=>$details->province_id,
+                    'cluster_id'=>$details->cluster_id,
+                    'cooperative_id'=>$details->cooperative_id,
+                    'payment_method'=>$details->payment_method,
+                    'payment_reference'=>$details->payment_reference
+                ]);
+            }
+
+            if($user->role==7){
+                $details = DB::table('partner_details')->where('user_id', $user->id)->first();
+                Session([
+                    'organization_name'=>$details->organization_name,
+                    'country'=>$details->country
+                ]);
+            }
+
+            if($user->role==6){
+                Session(['center_id'=>$user->center_id]);
+            }
+
+            $data = [
+                'status'=>'success',
+                'message'=>'Login successful',
+                'role'=>$user->role,
+                'photo'=>$user->photo
+            ];
+
+        }catch(\Exception $e){
+            $data = ['status'=>'failed', 'message'=>$e->getMessage()];
+        }
+
+        return json_encode($data);
+    }
+
 
      public function dashboard()
 {

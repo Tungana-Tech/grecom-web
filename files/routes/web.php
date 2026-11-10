@@ -364,6 +364,7 @@ Route::post('/request-password-reset-link', [App\Http\Controllers\Auth::class, '
 Route::get('/forgot-password', [App\Http\Controllers\Auth::class, 'forgot_password'] );
 Route::get('/dashboard', [App\Http\Controllers\Auth::class, 'dashboard'] );
 Route::post('/login-now', [App\Http\Controllers\Auth::class, 'login_now'] );
+Route::post('/verify-login-otp', [App\Http\Controllers\Auth::class, 'verify_login_otp'] );
 Route::get('/login', [App\Http\Controllers\Auth::class, 'login'] );
 Route::get('/', [App\Http\Controllers\Pages::class, 'index'] );
 Route::get('/coming-soon', [App\Http\Controllers\Pages::class, 'coming_soon'] );

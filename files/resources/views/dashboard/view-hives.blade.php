@@ -673,11 +673,13 @@ hideLoader()
 
 
 }else{
-console.error(response.message);   
+hideLoader();
+console.error(response.message);
 }
 
 
 } else {
+hideLoader();
 console.error(xhr.status);
 }
 }

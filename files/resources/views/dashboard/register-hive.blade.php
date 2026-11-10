@@ -237,8 +237,12 @@ const response = JSON.parse(xhr.responseText);
 
 if(response.status=='success'){
 let details = response.details
+if(details.latitude && details.longitude){
 document.getElementById('latitude').value = details.latitude;
 document.getElementById('longitude').value = details.longitude;
+}else{
+get_browser_location();
+}
 
 document.getElementById('farm_details').innerHTML = `<div class="table-responsive mb-3 mt-3 alert bg-light">
     
@@ -359,6 +363,20 @@ document.getElementById('device_id').value = ''
 
 xhr.send();
 }
+</script>
+
+
+<script>
+function get_browser_location() {
+if (!navigator.geolocation) return;
+navigator.geolocation.getCurrentPosition(function(pos) {
+    var lat = document.getElementById('latitude');
+    var lng = document.getElementById('longitude');
+    if (!lat.value) lat.value = pos.coords.latitude.toFixed(6);
+    if (!lng.value) lng.value = pos.coords.longitude.toFixed(6);
+});
+}
+document.addEventListener('DOMContentLoaded', get_browser_location);
 </script>
 
 
