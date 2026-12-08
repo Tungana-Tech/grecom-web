@@ -105,29 +105,23 @@
                                 <td>
                                     @if($u->role==0)
                                     <label class="badge btn-light text-dark">Admin</label>
-                                    @endif
-
-                                     @if($u->role==2)
+                                    @elseif($u->role==1)
+                                    <label class="badge btn-light text-dark">Beekeeper</label>
+                                    @elseif($u->role==2)
                                     <label class="badge btn-light text-dark">Finance Officer</label>
-                                    @endif
-
-                                    @if($u->role==3)
+                                    @elseif($u->role==3)
                                     <label class="badge btn-light text-dark">Sensitization Agent</label>
-                                    @endif
-
-                                     @if($u->role==4)
+                                    @elseif($u->role==4)
                                     <label class="badge btn-light text-dark">Lab Technician</label>
-                                    @endif
-
-                                     @if($u->role==5)
+                                    @elseif($u->role==5)
                                     <label class="badge btn-light text-dark">Log Manager</label>
-                                    @endif
-
-                                     @if($u->role==6)
+                                    @elseif($u->role==6)
                                     <label class="badge btn-light text-dark">Cluster/Cooperative Rep</label>
+                                    @elseif($u->role==7)
+                                    <label class="badge btn-light text-dark">Partner</label>
+                                    @elseif($u->role==8)
+                                    <label class="badge btn-light text-dark">Client</label>
                                     @endif
-
-
                                 </td>
 
 								<td> {{$u->email}} </td>

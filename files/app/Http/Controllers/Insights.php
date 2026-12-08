@@ -112,7 +112,7 @@ class Insights extends Controller
 
 
 	public function my_insights(Request $request){
-$title = "My Insights - Nyuki Tech Digital Platform";
+$title = "My Chat Box - Nyuki Tech Digital Platform";
 
 
 
@@ -198,7 +198,7 @@ return json_encode($data);
 }
 
 public function insights(Request $request){
-$title = "Insights - Nyuki Tech Digital Platform";
+$title = "Chat Box - Nyuki Tech Digital Platform";
 
 $farmers = DB::table('users')->where('role', 1)->orderBy('name', 'asc')->get();
 

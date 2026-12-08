@@ -16,7 +16,7 @@
 		<div class="card mb-4">
 			<div class="card-body">
 
-				<h5 class="text-muted"> {{__('Register Farmer')}} </h5>
+				<h5 class="text-muted"> {{__('Register Beekeeper')}} </h5>
 
 				<form id="form1" enctype="multipart/form-data">
 					@csrf
@@ -93,8 +93,8 @@
 						</div>
 
 						<div class="col-md-6 mb-2">
-							<label>{{__('Email')}}</label>
-							<input type="email" name="email" class="form-control" required>
+							<label>{{__('Email')}} <small class="text-muted">({{__('optional')}})</small></label>
+							<input type="email" name="email" class="form-control">
 						</div>
 
 

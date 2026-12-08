@@ -16,6 +16,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/delete-partner-now', [App\Http\Controllers\Auth::class, 'delete_partner_now'] );
 
+Route::post('/restore-partner', [App\Http\Controllers\Auth::class, 'restore_partner'] );
+
+Route::get('/recycle-bin', [App\Http\Controllers\Auth::class, 'recycle_bin'] );
+
 Route::get('/partner-projects/{id}', [App\Http\Controllers\Auth::class, 'partner_projects'] );
 
 Route::get('/my-projects', [App\Http\Controllers\Auth::class, 'my_projects'] );

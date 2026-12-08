@@ -16,7 +16,7 @@
 		<div class="card mb-4">
 			<div class="card-body">
 
-				<h5 class="text-muted"> {{__('Register Farm')}} </h5>
+				<h5 class="text-muted"> {{__('Register Apiary')}} </h5>
 
 				<form id="form1">
 					@csrf
@@ -30,6 +30,30 @@
 						<div class="col-md-6 mb-2">
 							<label>{{__("Size(hectares)")}}</label>
 							<input type="number" min="1" name="size" class="form-control">
+						</div>
+
+						<div class="col-md-12 mb-2 mt-2">
+							<label class="fw-semibold">{{__('Hive Counts by Type')}}</label>
+						</div>
+
+						<div class="col-md-4 mb-2">
+							<label>{{__('Langstroth')}}</label>
+							<input type="number" min="0" name="hive_langstroth" class="form-control hive-count" value="0" oninput="update_total()">
+						</div>
+
+						<div class="col-md-4 mb-2">
+							<label>{{__('Kenya Top Bar')}}</label>
+							<input type="number" min="0" name="hive_ktb" class="form-control hive-count" value="0" oninput="update_total()">
+						</div>
+
+						<div class="col-md-4 mb-2">
+							<label>{{__('Log Hive')}}</label>
+							<input type="number" min="0" name="hive_log" class="form-control hive-count" value="0" oninput="update_total()">
+						</div>
+
+						<div class="col-md-6 mb-2">
+							<label class="fw-semibold">{{__('Total Hives')}} <small class="text-muted">({{__('auto-calculated')}})</small></label>
+							<input type="number" name="total_hives" id="total_hives" class="form-control bg-light" value="0" readonly>
 						</div>
 
 
@@ -71,7 +95,7 @@
 						</div>
 
                         <div class="col-md-12 mb-2 mt-2">
-                            <label>{{__('Do you want to assign this farm to a farmer?')}}</label> <br />
+                            <label>{{__('Do you want to assign this apiary to a beekeeper?')}}</label> <br />
 
                             <input type="radio" name="assign_farmer" id="assign_farmer_yes" value="yes" checked onchange="switch_farmer()"> {{__("Yes")}} <br />
 
@@ -84,9 +108,9 @@
 
                     <div class="card mt-3 mb-2" style="display:block;" id="farmers_div">
                         <div class="card-body">
-                            <h5 class="text-muted"> {{__('Assign Farmer')}}</h5>
+                            <h5 class="text-muted"> {{__('Assign Beekeeper')}}</h5>
                             <div class="mb-2">
-                                <label>{{__('Choose Farmer')}} </label>
+                                <label>{{__('Choose Beekeeper')}} </label>
                                 <select class="form-select" name="farmer_id">
                                     @foreach($farmers as $f)
                                     <option value="{{$f->id}}">{{$f->farmer_number}} - {{$f->name}}</option>
@@ -109,7 +133,7 @@
 
 
                             <div class="mt-3">
-                                <p>{{__("Cannot find farmer?")}} <a href="/register-farmer" class="btn btn-outline-secondary btn-sm">{{__("Register Here")}}</a> </p>
+                                <p>{{__("Cannot find beekeeper?")}} <a href="/register-farmer" class="btn btn-outline-secondary btn-sm">{{__("Register Here")}}</a> </p>
                             </div>
                         </div>
                         
@@ -256,6 +280,16 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+
+
+<script>
+function update_total() {
+    const counts = document.querySelectorAll('.hive-count');
+    let total = 0;
+    counts.forEach(input => { total += parseInt(input.value) || 0; });
+    document.getElementById('total_hives').value = total;
+}
+</script>
 
 
 <script>

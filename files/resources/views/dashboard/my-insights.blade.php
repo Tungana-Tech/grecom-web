@@ -24,7 +24,7 @@
 				<div class="card-body">
 
 					<div class="mb-4" style="border-bottom: solid 1px #f0f0f0; padding-bottom: 10px;">
-						<h5 class="text-muted">{{__("Insights")}}</h5>
+						<h5 class="text-muted">{{__("Chat Box")}}</h5>
 					</div>
 
 					 <div class="p-4" style="max-height: 80vh; overflow-y: scroll;">

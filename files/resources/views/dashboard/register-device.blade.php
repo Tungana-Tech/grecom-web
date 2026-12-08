@@ -41,6 +41,16 @@
 							</select>
 						</div>
 
+						<div class="col-md-6 mb-2">
+							<label>{{__('Latitude')}}</label>
+							<input type="text" name="latitude" class="form-control" id="latitude" placeholder="Auto-detected">
+						</div>
+
+						<div class="col-md-6 mb-2">
+							<label>{{__('Longitude')}}</label>
+							<input type="text" name="longitude" class="form-control" id="longitude" placeholder="Auto-detected">
+						</div>
+
 
 						<div class="col-md-12 mt-2">
 							<button class="btn btn-1">{{__('Submit')}}</button>
@@ -121,7 +131,7 @@ document.getElementById('form1').addEventListener('submit', function (e) {
   };
 
   xhr.onerror = function () {
-
+    hideLoader();
   };
 
   xhr.send(formData);
@@ -152,6 +162,21 @@ function hideLoader() {
 </script>
 
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                document.getElementById('latitude').value = position.coords.latitude;
+                document.getElementById('longitude').value = position.coords.longitude;
+            },
+            function(error) {
+                console.log('Geolocation unavailable');
+            }
+        );
+    }
+});
+</script>
 
 
 

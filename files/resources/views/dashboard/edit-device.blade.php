@@ -42,6 +42,16 @@
 							</select>
 						</div>
 
+						<div class="col-md-6 mb-2">
+							<label>{{__('Latitude')}}</label>
+							<input type="text" name="latitude" class="form-control" id="latitude" value="{{$device->latitude ?? ''}}">
+						</div>
+
+						<div class="col-md-6 mb-2">
+							<label>{{__('Longitude')}}</label>
+							<input type="text" name="longitude" class="form-control" id="longitude" value="{{$device->longitude ?? ''}}">
+						</div>
+
 
 						<div class="col-md-12 mt-2">
 							<button class="btn btn-1">{{__('Update')}}</button>

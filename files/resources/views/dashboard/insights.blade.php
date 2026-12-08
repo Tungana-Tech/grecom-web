@@ -294,7 +294,7 @@
 
         <div>
             <strong>{{ $selected_farmer->name }}</strong> <br />
-            <small class="text-muted">{{__("Insights")}}</small>
+            <small class="text-muted">{{__("Chat Box")}}</small>
         </div>
     </div>
                     
@@ -387,7 +387,7 @@
 <div class="py-5 text-center">
     <h1 class="color-3"> <i class="bi bi-chat"></i> </h1>
     <h6 class="text-muted">Nyuki Tech Digital Platform</h6>
-    <h5 class="text-muted">{{__("Insights")}}</h5>
+    <h5 class="text-muted">{{__("Chat Box")}}</h5>
 
 </div>
 @endif

@@ -68,7 +68,7 @@ border-radius: 5px;
 
 <div class="mb-4">
 <select class="form-select" id="farm_id" onchange="get_farm_hives()">
-<option value="">--{{__("Choose Farm")}}--</option>
+<option value="">{{__("All Apiaries")}}</option>
 @foreach($farms as $f)
 <option value="{{$f->id}}">{{$f->name}}</option>
 @endforeach
@@ -683,6 +683,10 @@ hideLoader();
 console.error(xhr.status);
 }
 }
+};
+
+xhr.onerror = function () {
+hideLoader();
 };
 
 xhr.send();

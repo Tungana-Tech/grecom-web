@@ -25,10 +25,10 @@ class Auth extends Controller
 
         try{
 
-            DB::table('users')->where('id', $request->id)->delete();
+            DB::table('users')->where('id', $request->id)->update(['deleted_at' => now()]);
             return json_encode([
             'status'=>'success',
-            'message'=>'Partner delete'
+            'message'=>'Partner moved to recycle bin'
             ]);
 
         }catch(\Exception $e){
@@ -39,6 +39,28 @@ class Auth extends Controller
             ]);
         }
 
+    }
+
+
+    public function restore_partner(Request $request){
+        try{
+            DB::table('users')->where('id', $request->id)->update(['deleted_at' => null]);
+            return json_encode(['status'=>'success', 'message'=>'Partner restored']);
+        }catch(\Exception $e){
+            return json_encode(['status'=>'failed', 'message'=>'Something went wrong!']);
+        }
+    }
+
+    public function recycle_bin(Request $request){
+        $title = 'Recycle Bin - Nyuki Tech Digital Platform';
+        $deleted_partners = DB::table('users')
+            ->join('partner_details', 'partner_details.user_id', '=', 'users.id')
+            ->where('users.role', 7)
+            ->whereNotNull('users.deleted_at')
+            ->select('users.*', 'partner_details.organization_name', 'partner_details.tfp')
+            ->orderBy('users.deleted_at', 'desc')
+            ->get();
+        return view('dashboard.recycle-bin', compact('title', 'deleted_partners'));
     }
 
 
@@ -88,10 +110,12 @@ $title = 'Partners - Nyuki Tech Digital Platform';
 $partners = DB::table('users')
 ->join('partner_details', 'partner_details.user_id', '=', 'users.id')
 ->where('users.role', 7)
+->whereNull('users.deleted_at')
 ->select(
 'users.*',
 'partner_details.country',
-'partner_details.organization_name'
+'partner_details.organization_name',
+'partner_details.tfp'
 )
 ->orderBy('users.created', 'desc');
 
@@ -1510,7 +1534,7 @@ $this_week_logistics = DB::table('transportations')
         }
 
         if($u->role==1){
-            $u->role = __('Farmers');
+            $u->role = __('Beekeepers');
         }
 
         if($u->role==2){
@@ -1533,7 +1557,13 @@ $this_week_logistics = DB::table('transportations')
             $u->role = __("Cluster/Cooperative Reps");
         }
 
+        if($u->role==7){
+            $u->role = __('Partners');
+        }
 
+        if($u->role==8){
+            $u->role = __('Clients');
+        }
 
     }
 

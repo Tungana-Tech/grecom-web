@@ -17,12 +17,12 @@
 <div class="dropdown">
 
 <label class="option1 dropdown-toggle"  id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-<i class="bi bi-people nav-icon"></i> <span> {{__('Farmers')}} </span>
+<i class="bi bi-people nav-icon"></i> <span> {{__('Beekeepers')}} </span>
 </label>
 
 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-	<li><a href="/register-farmer" class="dropdown-item"> {{__('Register Farmer')}}  </a></li>
-<li><a href="/view-farmers" class="dropdown-item"> {{__('View Farmers')}} </a></li>
+	<li><a href="/register-farmer" class="dropdown-item"> {{__('Register Beekeeper')}}  </a></li>
+<li><a href="/view-farmers" class="dropdown-item"> {{__('View Beekeepers')}} </a></li>
 </ul>
 
 </div>
@@ -38,19 +38,19 @@
 <div class="dropdown">
 
 <label class="option1 dropdown-toggle"  id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-<i class="bi bi-geo-alt nav-icon"></i> <span> {{__('Farms')}} </span>
+<i class="bi bi-geo-alt nav-icon"></i> <span> {{__('Apiaries')}} </span>
 </label>
 
 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-	<li><a href="/register-farm" class="dropdown-item"> {{__('Register Farm')}}  </a></li>
+	<li><a href="/register-farm" class="dropdown-item"> {{__('Register Apiary')}}  </a></li>
 
-<li><a href="/view-farms" class="dropdown-item"> {{__('View Farms')}} </a></li>
-
-
-<li><a href="/assign-farm" class="dropdown-item"> {{__('Assign Farm')}} </a></li>
+<li><a href="/view-farms" class="dropdown-item"> {{__('View Apiaries')}} </a></li>
 
 
-<li><a href="/farm-assignments" class="dropdown-item"> {{__('Farm Assignments')}} </a></li>
+<li><a href="/assign-farm" class="dropdown-item"> {{__('Assign Apiary')}} </a></li>
+
+
+<li><a href="/farm-assignments" class="dropdown-item"> {{__('Apiary Assignments')}} </a></li>
 
 
 </ul>
@@ -86,7 +86,7 @@
 
 
 @if(session('role')==0 || session('role')==6 )
-<a tooltip="Insights" class="option1 nav-option {{ request()->is('chat') ? 'active' : '' }} " href="/insights"> <i class="bi bi-chat nav-icon"></i> <span> {{__("Insights")}} </span></a>
+<a tooltip="Chat Box" class="option1 nav-option {{ request()->is('insights') ? 'active' : '' }} " href="/insights"> <i class="bi bi-chat nav-icon"></i> <span> {{__("Chat Box")}} </span></a>
 @endif
 
 
@@ -377,7 +377,7 @@
 
 
 @if(session('role')==1)
-<a tooltip="Profile" class="option1 nav-option {{ request()->is('my-farms') ? 'active' : '' }}" href="/my-farms"> <i class="bi bi-geo-alt nav-icon"></i> <span> {{__("My Farms")}}</span></a>
+<a tooltip="Profile" class="option1 nav-option {{ request()->is('my-farms') ? 'active' : '' }}" href="/my-farms"> <i class="bi bi-geo-alt nav-icon"></i> <span> {{__("My Apiaries")}}</span></a>
 
 
 <a tooltip="Profile" class="option1 nav-option {{ request()->is('my-collections') ? 'active' : '' }}" href="/my-collections"> <i class="bi bi-collection nav-icon"></i> <span> {{__("My Collections")}}</span></a>
@@ -386,13 +386,13 @@
 <a tooltip="Profile" class="option1 nav-option {{ request()->is('my-payments') ? 'active' : '' }}" href="/my-payments"> <i class="bi bi-credit-card nav-icon"></i> <span> {{__("My Payments")}}</span></a>
 
 
-<a tooltip="Insights" class="option1 nav-option {{ request()->is('my-insights') ? 'active' : '' }}" href="/my-insights"> <i class="bi bi-chat nav-icon"></i> <span> {{__("My Insights")}}</span></a>
+<a tooltip="Chat Box" class="option1 nav-option {{ request()->is('my-insights') ? 'active' : '' }}" href="/my-insights"> <i class="bi bi-chat nav-icon"></i> <span> {{__("My Chat Box")}}</span></a>
 
 
 @endif
 
 @if(session('role')==7)
-<a tooltip="Profile" class="option1 nav-option {{ request()->is('my-projects') ? 'active' : '' }}" href="/my-projects"> <i class="bi bi-list nav-icon"></i> <span> {{__("My Projects")}}</span></a>
+<a tooltip="Profile" class="option1 nav-option {{ request()->is('my-projects') ? 'active' : '' }}" href="/my-projects"> <i class="bi bi-list nav-icon"></i> <span> {{__("My Apiaries")}}</span></a>
 
 @endif
 

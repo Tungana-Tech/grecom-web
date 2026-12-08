@@ -27,7 +27,7 @@ class Farmers extends Controller
 
 public function my_farms(Request $request)
 {
-$title = 'My Farms - Nyuki Tech Digital Platform';
+$title = 'My Apiaries - Nyuki Tech Digital Platform';
 
 $farms = DB::table('farm_assignments')
 ->join('farms', 'farms.id', 'farm_assignments.farm_id')
@@ -199,7 +199,7 @@ return view('dashboard.view-farm', compact('title', 'farm', 'images', 'collectio
 
 public function farmer_farms(Request $request)
 {
-$title = 'Farmer Farms - Nyuki Tech Digital Platform';
+$title = 'Beekeeper Apiaries - Nyuki Tech Digital Platform';
 
 
 $farmer = DB::table('users')->where('id', $request->id)->first();
@@ -622,7 +622,7 @@ return json_encode($data);
 
 public function view_farms(Request $request)
 {
-$title = 'Farms - Nyuki Tech Digital Platform';
+$title = 'Apiaries - Nyuki Tech Digital Platform';
 
 $farms = DB::table('farms')
 ->leftJoin('provinces','provinces.id', 'farms.province_id')
@@ -671,7 +671,11 @@ $farm_id = DB::table('farms')
 'address'=>$request->address,
 'latitude'=>$request->latitude,
 'longitude'=>$request->longitude,
-'province_id'=>$request->province_id
+'province_id'=>$request->province_id,
+'hive_langstroth'=>$request->hive_langstroth ?? 0,
+'hive_ktb'=>$request->hive_ktb ?? 0,
+'hive_log'=>$request->hive_log ?? 0,
+'total_hives'=>$request->total_hives ?? 0
 ]);
 
 if($request->partner_id){
@@ -711,7 +715,7 @@ return json_encode($data);
 
 
 public function register_farm(){
-$title = 'Register Farm - Nyuki Tech Digital Platform';
+$title = 'Register Apiary - Nyuki Tech Digital Platform';
 
 $farmers = DB::table('users')
 ->join('farmer_details', 'farmer_details.user_id', '=', 'users.id')
@@ -763,7 +767,7 @@ new FarmsExport($request->searchq),
 
 public function view_farmers(Request $request)
 {
-$title = 'Farmers - Nyuki Tech Digital Platform';
+$title = 'Beekeepers - Nyuki Tech Digital Platform';
 
 $farmers = DB::table('users')
 ->join('farmer_details', 'farmer_details.user_id', '=', 'users.id')
@@ -798,7 +802,7 @@ return view('dashboard.view-farmers', compact('title', 'farmers'));
 
 
 public function register_farmer(){
-$title = 'Register Farmer - Nyuki Tech Digital Platform';
+$title = 'Register Beekeeper - Nyuki Tech Digital Platform';
 $clusters = DB::table('clusters')->orderBy('name', 'asc')->get();
 $cooperatives = DB::table('cooperatives')->orderBy('name', 'asc')->get();
 $provinces = DB::table('provinces')->orderBy('name', 'asc')->get();
@@ -950,7 +954,7 @@ return json_encode($data);
 
 
 public function edit_farmer(Request $request){
-$title = 'Edit Farmer - Nyuki Tech Digital Platform';
+$title = 'Edit Beekeeper - Nyuki Tech Digital Platform';
 $farmer = DB::table('users')
 ->where('users.id', $request->id)
 ->join('farmer_details', 'farmer_details.user_id', 'users.id')
@@ -993,7 +997,7 @@ return view('dashboard.view-farmer', compact('title','farmer', 'cluster', 'coope
 
 
 public function edit_farm(Request $request){
-$title = 'Edit Farm - Nyuki Tech Digital Platform';
+$title = 'Edit Apiary - Nyuki Tech Digital Platform';
 $farm = DB::table('farms')->where('id', $request->id)->first();
 $provinces = DB::table('provinces')->orderBy('name', 'asc')->get();
 

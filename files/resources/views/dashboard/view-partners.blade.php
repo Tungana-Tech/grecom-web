@@ -44,8 +44,9 @@
                 <a href="/view-partners" class="btn btn-sm btn-danger">x</a>
             </form>
 
-        
-        
+            <a href="/recycle-bin" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-recycle"></i> {{__('Recycle Bin')}}
+            </a>
 
         </div>
     </div>
@@ -61,7 +62,7 @@
 
 						<thead>
 							<tr>
-								 <th> {{__("Photo")}}</th>  <th> {{__("Name")}}</th>    <th> {{__('Email')}} </th> <th> {{__('Phone')}} </th>  <th> {{__('Status')}} </th>  <th> {{ __("Organization Name") }} </th> <th> {{__('Country')}} </th> <th> {{__('Address')}} </th>  <th class="text-end"> {{__('Action')}} </th>
+								 <th> {{__("Photo")}}</th>  <th> {{__("Name")}}</th>    <th> {{__('Email')}} </th> <th> {{__('Phone')}} </th>  <th> {{__('Status')}} </th>  <th> {{ __("Organization Name") }} </th> <th> {{__('TFP (Funder)')}} </th> <th> {{__('Country')}} </th> <th> {{__('Address')}} </th>  <th class="text-end"> {{__('Action')}} </th>
 							</tr>
 						</thead>
 
@@ -98,12 +99,13 @@
 
                                 </td>
 								<td class="fw-bold"> {{$f->organization_name ?? '-' }} </td>
+								<td> {{$f->tfp ?? '-'}} </td>
                                     <td> {{$f->country ?? '-'}} </td>
 								<td> {{$f->address}} </td>
 
 								<td class="text-end">
 
-								<a href="/partner-projects/{{$f->id}}" class="btn btn-1 btn-sm">{{__("Projects")}}</a>
+								<a href="/partner-projects/{{$f->id}}" class="btn btn-1 btn-sm">{{__("Apiaries")}}</a>
                                 <button onclick="delete_partner({{$f->id}})" class="btn btn-danger btn-sm">{{__("Delete")}}</button>
 								 
 								</td>

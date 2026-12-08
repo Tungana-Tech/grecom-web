@@ -71,7 +71,7 @@ public function get_device_status(Request $request){
 
 
     public function view_devices(){
-    $title = 'Devices - Nyuki Tech Digital Platform';
+    $title = 'Sensors - Nyuki Tech Digital Platform';
 
     $devices = DB::table('devices')
     ->leftJoin('device_assignment', function ($join) {
@@ -94,7 +94,7 @@ public function get_device_status(Request $request){
 }
 
 public function register_device(){
-    $title = 'Register Device - Nyuki Tech Digital Platform';
+    $title = 'Register Sensor - Nyuki Tech Digital Platform';
     return view('dashboard.register-device',compact('title'));
 }
 
@@ -114,7 +114,9 @@ public function save_device(Request $request){
         ->insert([
             'name'=>$request->name,
             'device_id'=>$request->device_id,
-            'status'=>$request->status
+            'status'=>$request->status,
+            'latitude'=>$request->latitude,
+            'longitude'=>$request->longitude
         ]);
 
         $data = [
@@ -137,7 +139,7 @@ public function save_device(Request $request){
 
 
 public function edit_device(Request $request){
-    $title = 'Edit Device - Nyuki Tech Digital Platform';
+    $title = 'Edit Sensor - Nyuki Tech Digital Platform';
     $device = DB::table('devices')->where('id', $request->id)->first();
 
     return view('dashboard.edit-device',compact('title', 'device'));
@@ -153,7 +155,9 @@ public function edit_device_now(Request $request){
         ->update([
             'name'=>$request->name,
             'device_id'=>$request->device_id,
-            'status'=>$request->status
+            'status'=>$request->status,
+            'latitude'=>$request->latitude,
+            'longitude'=>$request->longitude
         ]);
 
         $data = [
