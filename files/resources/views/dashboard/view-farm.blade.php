@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
 @include('layouts/head')
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 
 <!-- Leaflet MarkerCluster CSS & JS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
-<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 
 <style>
 #hivesMap {
@@ -32,19 +32,19 @@ border-radius: 5px;
 
     <div class="card mb-4 h-100">
     <div class="card-header bg-soft-success">
-        <strong>{{__("Farm Information")}}</strong>
+        <strong>{{__("Apiary Information")}}</strong>
     </div>
 
     <div class="card-body">
         <div class="row g-3">
 
             <div class="col-md-4">
-                <small class="text-muted">{{__("Farm Name")}}</small>
+                <small class="text-muted">{{__("Apiary Name")}}</small>
                 <div class="fw-semibold">{{ $farm->name ?? '-' }}</div>
             </div>
 
             <div class="col-md-4">
-                <small class="text-muted">{{__("Farm Size (Acres)")}}</small>
+                <small class="text-muted">{{__("Apiary Size (Acres)")}}</small>
                 <div class="fw-semibold">{{ $farm->size ?? '-' }}</div>
             </div>
 
@@ -279,7 +279,7 @@ border-radius: 5px;
 
 <div class="card mb-4">
     <div class="card-header bg-soft-success d-flex justify-content-between align-items-center">
-        <h6 class="text-muted">Farm Images</h6>
+        <h6 class="text-muted">Apiary Images</h6>
 
         <!-- Trigger upload -->
         <!-- all can upload apart from partner --> 
@@ -900,7 +900,7 @@ let marker = L.marker([lat, lng], {
 icon: hiveIcon(f.status)
 }).bindPopup(`
 <strong>Hive name:</strong> ${f.name}<br>
-Farm: ${f.farm_name}<br>
+Apiary: ${f.farm_name}<br>
 Category: ${f.category}<br>
 City: ${f.city}<br>
 Address: ${f.address}<br>
@@ -915,7 +915,7 @@ bounds.push([lat, lng]);
 
 // Fit bounds
 if (bounds.length > 0) {
-hivesMap.fitBounds(bounds, { padding: [50, 50] });
+hivesMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
 } else {
 hivesMap.setView([5, 20], 3); // Africa fallback
 }

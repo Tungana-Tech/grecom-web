@@ -180,7 +180,7 @@
 
 			<div class="row">
 				<div class="col-md-12 mb-4">
-				<h5 class="text-muted">{{__("Farmer API Card")}}</h5>	
+				<h5 class="text-muted">{{__("Beekeeper API Card")}}</h5>	
 				</div>
 				
 			</div>

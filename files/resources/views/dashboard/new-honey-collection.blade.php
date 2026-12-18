@@ -28,7 +28,7 @@
             </div>
 
 						<div class="col-md-6 mb-2">
-							<label> {{__('Farm')}} </label>
+							<label> {{__('Apiary')}} </label>
 						<select class="form-select" name="farm_id" required>
               <option value="">--{{__("Choose farm")}}--</option>
               @foreach($farms as $f)
@@ -70,7 +70,7 @@
 
             <div class="col-md-12 mb-2 mt-2">
               <input type="checkbox" name="farmer_approved" value="1">
-              <label>{{__('Farmer Approved')}}</label>
+              <label>{{__('Beekeeper Approved')}}</label>
               
             </div>
 

@@ -30,7 +30,7 @@
             </div>
 
 						<div class="col-md-12 mb-2">
-							<label> {{__('Farmer Price Per Kg')}} </label>
+							<label> {{__('Beekeeper Price Per Kg')}} </label>
 							<input type="number" min="0" name="farmer_price_per_kg" class="form-control" required value="{{$payment_settings->farmer_price_per_kg}}">
 						</div>
 
@@ -55,11 +55,11 @@
               </select>
               <small class="text-muted">
                 @if(($payment_settings->notification_channel ?? 'both') == 'sms')
-                  {{__('Farmers receive notifications by SMS only.')}}
+                  {{__('Beekeepers receive notifications by SMS only.')}}
                 @elseif(($payment_settings->notification_channel ?? 'both') == 'email')
-                  {{__('Farmers receive notifications by email only.')}}
+                  {{__('Beekeepers receive notifications by email only.')}}
                 @else
-                  {{__('Farmers receive notifications by both SMS and email.')}}
+                  {{__('Beekeepers receive notifications by both SMS and email.')}}
                 @endif
               </small>
             </div>

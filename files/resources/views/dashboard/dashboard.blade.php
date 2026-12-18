@@ -418,7 +418,7 @@ exit;
 			<div class="table-responsive">
       <table class="table table-borderless table-striped table-sm">
         <thead>
-          <tr> <th>{{__('Batch#')}}</th> <th>{{__('Collection Date')}}</th> <th>{{__('Farm')}}</th> <th>{{__('Quantity')}}</th> </tr>
+          <tr> <th>{{__('Batch#')}}</th> <th>{{__('Collection Date')}}</th> <th>{{__('Apiary')}}</th> <th>{{__('Quantity')}}</th> </tr>
         </thead>
         <tbody>
           @foreach($recent_collections as $c)

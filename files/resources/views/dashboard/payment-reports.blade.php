@@ -118,7 +118,7 @@
 			<div class="card-body">
 
 				<div class="mb-4">
-					<h6 class="text-muted"> {{__("Top 10 Earning Farmers")}} </h6>
+					<h6 class="text-muted"> {{__("Top 10 Earning Beekeepers")}} </h6>
 				</div>
 
 				<div class="table-responsive">
@@ -127,7 +127,7 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>{{__("Farmer")}}</th>
+            <th>{{__("Beekeeper")}}</th>
             <th>{{__("Total Earned")}}</th>
             <th>{{__("Payments")}}</th>
         </tr>

@@ -21,7 +21,7 @@
     <!-- Left: Title -->
     <div class="col-md-6 mb-2 mb-md-0">
         <h5 class="text-muted mb-0">
-            {{ __('Farmers') }}
+            {{ __('Beekeepers') }}
         </h5>
     </div>
 
@@ -38,7 +38,7 @@
                     type="search"
                     name="searchq"
                     class="form-control"
-                    placeholder="Search by Farmer #"
+                    placeholder="Search by Beekeeper #"
                     value="{{ request('searchq') }}"
                 >
                 <a href="/view-farmers" class="btn btn-sm btn-danger">x</a>
@@ -64,7 +64,7 @@
                     <li>
                         <a class="dropdown-item" href="/register-farmer">
                             <i class="bi bi-person-plus me-2"></i>
-                            {{__("Register Farmer")}}
+                            {{__("Register Beekeeper")}}
                         </a>
                     </li>
                 </ul>
@@ -84,7 +84,7 @@
 
 						<thead>
 							<tr>
-								<th> {{__("Farmer#")}}</th> <th> {{__("Photo")}}</th>  <th> {{__("Name")}}</th>    <th> {{__('Email')}} </th> <th> {{__('Phone')}} </th> <th> {{__('Status')}} </th>  <th> {{__('City')}} </th> <th> {{__('Province')}} </th>  <th> {{__('Address')}} </th> <th> {{__('Category')}} </th> <th class="text-end"> {{__('Action')}} </th>
+								<th> {{__("Beekeeper#")}}</th> <th> {{__("Photo")}}</th>  <th> {{__("Name")}}</th>    <th> {{__('Email')}} </th> <th> {{__('Phone')}} </th> <th> {{__('Status')}} </th>  <th> {{__('City')}} </th> <th> {{__('Province')}} </th>  <th> {{__('Address')}} </th> <th> {{__('Category')}} </th> <th class="text-end"> {{__('Action')}} </th>
 							</tr>
 						</thead>
 

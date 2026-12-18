@@ -15,7 +15,7 @@
         <div class="card-body">
 
             <h5 class="mb-4 text-muted">
-                {{__('Farm Assignments')}}
+                {{__('Apiary Assignments')}}
             </h5>
 
              <div class="table-responsive">
@@ -24,7 +24,7 @@
 
                 <thead>
                     <tr>
-                    <th>{{__('Farm')}}</th> <th>{{__('Assigned Farmer')}}</th> <th>{{__('Date Assigned')}}</th> <th>{{__('Status')}}</th> <th class="text-end">{{__('Action')}}</th> 
+                    <th>{{__('Apiary')}}</th> <th>{{__('Assigned Beekeeper')}}</th> <th>{{__('Date Assigned')}}</th> <th>{{__('Status')}}</th> <th class="text-end">{{__('Action')}}</th> 
                     </tr>
                 </thead>
 

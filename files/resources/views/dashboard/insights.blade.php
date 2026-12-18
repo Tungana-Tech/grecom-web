@@ -157,7 +157,7 @@
                 <div class="row mb-3" style="border-bottom : solid 1px #f0f0f0;">
 
                 <div class="col-md-8 mb-3 col-8">
-                <h6 class="text-muted">{{__("Farmers")}}</h6>
+                <h6 class="text-muted">{{__("Beekeepers")}}</h6>
                    </div>
 
                    <div class="col-md-4 text-end mb-3 col-4">

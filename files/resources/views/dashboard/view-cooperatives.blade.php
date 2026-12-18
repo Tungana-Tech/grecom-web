@@ -37,7 +37,7 @@
 
                 <td class="text-end">
 
-                  <a href="/cooperative-farmers/{{$c->id}}" class="btn btn-1 btn-sm">{{__("Farmers")}}({{$c->farmers}})</a>
+                  <a href="/cooperative-farmers/{{$c->id}}" class="btn btn-1 btn-sm">{{__("Beekeepers")}}({{$c->farmers}})</a>
 
                  <label class="dropdown">
                 <button

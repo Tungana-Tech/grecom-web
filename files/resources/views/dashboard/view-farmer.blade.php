@@ -203,7 +203,7 @@
 
         <div class="mt-3">
             <a href="/farmer-payments/{{$farmer->id}}" class="btn btn-1">Payments</a>
-             <a href="/farmer-farms/{{$farmer->id}}" class="btn btn-2">Farms</a>
+             <a href="/farmer-farms/{{$farmer->id}}" class="btn btn-2">Apiaries</a>
         </div>
 
             
@@ -244,7 +244,7 @@
 		<div class="card-body">
 
 		<div class="mb-4">
-			<h5 class="text-muted">{{__("Farmer Details")}}</h5>
+			<h5 class="text-muted">{{__("Beekeeper Details")}}</h5>
 		</div>
 
 			<div class="table-responsive">
@@ -304,7 +304,7 @@
                  <h4> <i class="bi bi-info-circle"></i> </h4>
                 <h5>Note</h5>
                 <p>
-                Farmer does not belong to any cluster
+                Beekeeper does not belong to any cluster
             </p>
 
             <button data-bs-toggle="modal" data-bs-target="#cluster_modal" class="btn btn-1 btn-sm">Assign Cluster</button>
@@ -349,7 +349,7 @@
                 <h4> <i class="bi bi-info-circle"></i> </h4>
                 <h5>Note</h5>
                 <p>
-                Farmer does not belong to any cooperative
+                Beekeeper does not belong to any cooperative
             </p>
 
             <button data-bs-toggle="modal" data-bs-target="#coop_modal" class="btn btn-1 btn-sm">Assign Cooperative</button>

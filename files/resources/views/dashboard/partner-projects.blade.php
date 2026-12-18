@@ -41,8 +41,8 @@
 
                         <hr>
 
-                        <p class="mb-1"><strong>Farmer:</strong> {{ $p->farmer_name }}</p>
-                        <p class="mb-1"><strong>Farm Size:</strong> {{ $p->farm_size }} {{__("Acres")}}</p>
+                        <p class="mb-1"><strong>Beekeeper:</strong> {{ $p->farmer_name }}</p>
+                        <p class="mb-1"><strong>Apiary Size:</strong> {{ $p->farm_size }} {{__("Acres")}}</p>
                         <p class="mb-1"><strong>{{__("Created On")}}:</strong> {{ \Carbon\Carbon::parse($p->date_assigned)->format('d M Y') }} </p>
 
                         <div class="mt-3">

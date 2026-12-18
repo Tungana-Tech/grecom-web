@@ -2,13 +2,13 @@
 <html>
 @include('layouts/head')
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 
 <!-- Leaflet MarkerCluster CSS & JS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
-<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 
 <style>
 #hivesMap {
@@ -274,7 +274,7 @@ let marker = L.marker([lat, lng], {
 icon: hiveIcon(f.status)
 }).bindPopup(`
 <strong>Hive name:</strong> ${f.name}<br>
-Farm: ${f.farm_name}<br>
+Apiary: ${f.farm_name}<br>
 Category: ${f.category}<br>
 City: ${f.city}<br>
 Address: ${f.address}<br>
@@ -421,7 +421,7 @@ let hives_list = `
 <div class="table-responsive" style="max-height:400px; overflow-y:scroll;">
 <table class="table table-borderless table-striped table-sm">
 <thead>
-<tr> <th>Name</th> <th>Category</th>  <th>Status</th> <th>Farm</th>  <th>Device</th> <th class="text-end"></th>  </tr>
+<tr> <th>Name</th> <th>Category</th>  <th>Status</th> <th>Apiary</th>  <th>Device</th> <th class="text-end"></th>  </tr>
 </thead>
 <tbody>
 `;

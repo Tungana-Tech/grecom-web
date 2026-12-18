@@ -80,7 +80,7 @@ Français
 @endif
 
 @if(session('role')==1)
-<label class="badge btn-light text-dark">Farmer</label>
+<label class="badge btn-light text-dark">Beekeeper</label>
 @endif
 
 @if(session('role')==2)

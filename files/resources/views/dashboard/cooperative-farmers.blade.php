@@ -16,7 +16,7 @@
 		<div class="card mb-4">
 			<div class="card-body">
 
-				<h5 class="text-muted mb-4"> {{$cooperative->name}} {{__('Farmers')}} </h5>
+				<h5 class="text-muted mb-4"> {{$cooperative->name}} {{__('Beekeepers')}} </h5>
 
 
 
@@ -26,7 +26,7 @@
 
             <thead>
               <tr>
-                <th> {{__("Farmer#")}}</th> <th> {{__("Name")}}</th>    <th> {{__('Email')}} </th> <th> {{__('Phone')}} </th> <th> {{__('City')}} </th> <th> {{__('Address')}} </th> <th> {{__('Category')}} </th>
+                <th> {{__("Beekeeper#")}}</th> <th> {{__("Name")}}</th>    <th> {{__('Email')}} </th> <th> {{__('Phone')}} </th> <th> {{__('City')}} </th> <th> {{__('Address')}} </th> <th> {{__('Category')}} </th>
               </tr>
             </thead>
 

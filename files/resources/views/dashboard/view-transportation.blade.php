@@ -76,7 +76,7 @@
                 <small class="text-muted">{{__("Source")}}</small>
                 <div class="fw-semibold">
                     @if($transportation->source_type === 'Farm')
-                        Farm: {{ $transportation->farm_name }}
+                        Apiary: {{ $transportation->farm_name }}
                     @else
                         Center: {{ $transportation->source_center_name }}
                     @endif

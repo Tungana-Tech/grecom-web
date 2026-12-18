@@ -41,7 +41,7 @@
             <div class="col-md-6 mb-2">
               <label>{{__("Source Type")}}</label>
              <select class="form-select" name="source_type" id="source_type" onchange="choose_source()"> 
-              <option>Farm</option>
+              <option value="Farm">Apiary</option>
               <option>Center</option>
              </select>
             </div>

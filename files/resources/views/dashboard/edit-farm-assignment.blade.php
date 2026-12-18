@@ -15,7 +15,7 @@
         <div class="card-body">
 
             <h5 class="mb-4 text-muted">
-                {{__('Edit Farm Assignment')}}
+                {{__('Edit Apiary Assignment')}}
             </h5>
 
 

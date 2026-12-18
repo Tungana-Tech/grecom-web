@@ -65,7 +65,7 @@
 <thead>
 <tr>
 <th>#</th>
-<th>{{__("Farmer")}}</th>
+<th>{{__("Beekeeper")}}</th>
 <th>{{__("Phone")}}</th>
 <th>{{__("Collection Batch#")}}</th>
 <th>{{__("Amount")}}</th>

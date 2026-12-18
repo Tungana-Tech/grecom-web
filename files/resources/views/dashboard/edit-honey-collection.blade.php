@@ -29,9 +29,9 @@
             </div>
 
 						<div class="col-md-6 mb-2">
-							<label> {{__('Farm')}} </label>
+							<label> {{__('Apiary')}} </label>
 						<select class="form-select" name="farm_id" required>
-              <option value="">--Choose farm--</option>
+              <option value="">--Choose apiary--</option>
               @foreach($farms as $f)
                 <option @if($collection->farm_id==$f->id) selected @endif value="{{$f->id}}">{{$f->name}}</option>
                 @endforeach
@@ -74,7 +74,7 @@
 
             <div class="col-md-12 mb-2 mt-2">
               <input @if($collection->farmer_approved==1) checked @endif type="checkbox" name="farmer_approved" value="1">
-              <label>{{__('Farmer Approved')}}</label>
+              <label>{{__('Beekeeper Approved')}}</label>
               
             </div>
 

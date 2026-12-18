@@ -18,7 +18,7 @@
 
 
 <div class="mb-4">
-  <h5 class="text-muted"> {{$farmer->name}} {{__('Farms')}} </h5>
+  <h5 class="text-muted"> {{$farmer->name}} {{__('Apiaries')}} </h5>
 </div>
 
 

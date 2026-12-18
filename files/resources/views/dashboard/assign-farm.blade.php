@@ -15,7 +15,7 @@
         <div class="card-body">
 
             <h5 class="mb-4 text-muted">
-                {{__('Assign Farm')}}
+                {{__('Assign Apiary')}}
             </h5>
 
 
@@ -24,7 +24,7 @@
                 <div class="row">
 
                     <div class="col-md-6 mb-2">
-                        <label>{{__("Farms")}}</label>
+                        <label>{{__("Apiaries")}}</label>
                         <select class="form-control" name="farm_id" required>
                         <option>--{{__("Choose farm")}}--</option>
                         @foreach($farms as $f)
@@ -34,7 +34,7 @@
                     </div>
 
                      <div class="col-md-6 mb-2">
-                        <label>{{__("Farmers")}}</label>
+                        <label>{{__("Beekeepers")}}</label>
                         <select class="form-control" name="farmer_id" required>
                         <option>--Choose farmers--</option>
                         @foreach($farmers as $f)

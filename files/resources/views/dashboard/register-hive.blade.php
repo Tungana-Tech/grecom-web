@@ -38,9 +38,9 @@
 
 
 <div class="col-md-12 mb-2">
-<label>{{__("Farm")}}</label>
+<label>{{__("Apiary")}}</label>
 <select class="form-select" required name="farm_id" id="farm_id" onchange="get_farm_details()" required>
-<option value="">--Choose Farm--</option>
+<option value="">--Choose Apiary--</option>
 @foreach($farms as $f)
 <option value="{{$f->id}}">{{$f->name}}</option>
 @endforeach
@@ -133,7 +133,7 @@ const data = Object.fromEntries(formData.entries());
 if(!data.farm_id){
     Swal.fire({
 title: "Error",
-text: 'Choose Farm',
+text: 'Choose Apiary',
 icon: "error",
 confirmButtonText : 'Try again'
 });

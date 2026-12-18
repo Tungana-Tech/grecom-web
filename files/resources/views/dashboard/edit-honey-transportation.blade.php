@@ -41,7 +41,7 @@
             <div class="col-md-6 mb-2">
               <label>{{__("Source Type")}}</label>
              <select class="form-select" name="source_type" id="source_type" onchange="choose_source()"> 
-              <option @if($transportation->source_type=='Farm') selected @endif >Farm</option>
+              <option @if($transportation->source_type=='Farm') selected @endif value="Farm">Apiary</option>
               <option @if($transportation->source_type=='Center') selected @endif>Center</option>
              </select>
             </div>

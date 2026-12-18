@@ -99,7 +99,7 @@
 <div class="card shadow-sm">
 <div class="card-body text-center">
 <h6 class="color-3"> <i class="bi bi-people-fill"></i> </h6>
-<small class="text-muted">{{__('Unique Farmers')}}</small>
+<small class="text-muted">{{__('Unique Beekeepers')}}</small>
 <h4 class="fw-bold">{{number_format( $unique_farmers )}}</h4>
 </div>
 </div>
@@ -120,7 +120,7 @@
       <div class="card-body">
 
         <div class="mb-4">
-          <h6 class="text-muted">{{__('Collection By Farmers(Top 10)')}}</h6>
+          <h6 class="text-muted">{{__('Collection By Beekeepers(Top 10)')}}</h6>
         </div>
 
 
@@ -157,7 +157,7 @@
       <div class="card-body">
 
         <div class="mb-4">
-          <h6 class="text-muted">{{__('Collection By Farms(Top 10)')}}</h6>
+          <h6 class="text-muted">{{__('Collection By Apiaries(Top 10)')}}</h6>
         </div>
 
 

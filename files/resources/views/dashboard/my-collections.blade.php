@@ -63,7 +63,7 @@
 			<div class="table-responsive">
       <table class="table table-borderless table-striped">
         <thead>
-          <tr> <th>{{__('Batch#')}}</th> <th>{{__('Collection Date')}}</th> <th>{{__('Farm')}}</th> <th>{{__('Quantity')}}</th> <th>{{__('Comment')}}</th> <th> {{__('Status')}} </th> <th class="text-end">{{__('Action')}}</th>  </tr>
+          <tr> <th>{{__('Batch#')}}</th> <th>{{__('Collection Date')}}</th> <th>{{__('Apiary')}}</th> <th>{{__('Quantity')}}</th> <th>{{__('Comment')}}</th> <th> {{__('Status')}} </th> <th class="text-end">{{__('Action')}}</th>  </tr>
         </thead>
         <tbody>
           @foreach($collections as $c)
@@ -75,7 +75,7 @@
  </td>
             <td>
             @if($c->farmer_approved==1)
-            <span class="badge bg-success w-100">{{__("Farmer approved")}}</span>
+            <span class="badge bg-success w-100">{{__("Beekeeper approved")}}</span>
             @endif
 
              @if($c->farmer_approved==0)
