@@ -633,7 +633,7 @@ $farms = DB::table('farms')
 // Search by Farm name
 if ($request->filled('searchq')) {
 $farms->where(
-'name',
+'farms.name',
 'like',
 '%' . $request->searchq . '%'
 );
